@@ -1,0 +1,86 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaVintageVerb.vst3",
+  "shell": null,
+  "name": "ValhallaVintageVerb",
+  "version": "2.1.1",
+  "manufacturer_name": "Valhalla DSP, LLC",
+  "reported_latency_samples": 0
+ },
+ "preset": "LUS HALL 1.vpreset",
+ "notes": null,
+ "params": {
+  "mix": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "predelay": {
+   "value": "81.57 ms",
+   "raw": 0.4580000042915344
+  },
+  "decay": {
+   "value": "2.06 s",
+   "raw": 0.3400000035762787
+  },
+  "size": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "attack": {
+   "value": "50.0 %",
+   "raw": 0.5
+  },
+  "bassmult": {
+   "value": "1.50 X",
+   "raw": 0.6230387687683105
+  },
+  "bassxover": {
+   "value": "700 Hz",
+   "raw": 0.44470110535621643
+  },
+  "highshelf": {
+   "value": "-24.00 dB",
+   "raw": 0.0
+  },
+  "highfreq": {
+   "value": "6000 Hz",
+   "raw": 0.5
+  },
+  "earlydiffusion": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "latediffusion": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "modrate": {
+   "value": "2.53 Hz",
+   "raw": 0.2454545646905899
+  },
+  "moddepth": {
+   "value": "83.2 %",
+   "raw": 0.8320000171661377
+  },
+  "highcut": {
+   "value": "8000 Hz",
+   "raw": 0.5905388593673706
+  },
+  "lowcut": {
+   "value": "10 Hz",
+   "raw": 0.0
+  },
+  "colormode": {
+   "value": "seventies",
+   "raw": 0.3333333432674408
+  },
+  "reverbmode": {
+   "value": "Concert Hall",
+   "raw": 0.0416666679084301
+  },
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}

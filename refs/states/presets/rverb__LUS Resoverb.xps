@@ -1,0 +1,23 @@
+<PresetXMLTree version="2">
+    <Preset Name="LUS Resoverb" GenericType="RRVB">
+        <PresetHeader>
+            <PluginName>RVerb</PluginName>
+            <PluginSubComp>RRFS</PluginSubComp>
+            <PluginVersion>13.0.0.129</PluginVersion>
+            <ReadOnly>false</ReadOnly>
+        </PresetHeader>
+        <PresetData Setup="CURRENT">
+            <Parameters Type="RealWorld">3 0 1.9599999999999999645 100 0 0 10 1.1779999999999999361 1 0.5999999999999999778
+492 2008 0.70999999999999996447 0.28700000000000003286 1 * * 29.800000000000000711 -4.5
+-10.699999999999999289 139 5723.1000000000003638 0 1988 7 0 1 40
+1 2 13.770222171659298738 9027.5 0 -3.2999999999999998224 2 1.5 2885
+-3.5 1 0.8499999999999999778 0.22000000000000000111 0 * 1 1 1
+0 -1 11 30.800000000000000711 1.5500000000000000444 1 0.43699999999999999956 0 73
+-30.199999999999999289 3 0 221 -0.5 0 0.2999999999999999889 * *
+* 0 * * * 0 200 1 1
+0 * * * * * * * *
+* * * * * * * 0 1
+0 1 0 0 * </Parameters>
+        </PresetData>
+    </Preset>
+</PresetXMLTree>

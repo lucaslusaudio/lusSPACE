@@ -1,0 +1,86 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaVintageVerb.vst3",
+  "shell": null,
+  "name": "ValhallaVintageVerb",
+  "version": "2.1.1",
+  "manufacturer_name": "Valhalla DSP, LLC",
+  "reported_latency_samples": 0
+ },
+ "preset": "LUS DRUMS 1.vpreset",
+ "notes": null,
+ "params": {
+  "mix": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "predelay": {
+   "value": "0.00 ms",
+   "raw": 0.0
+  },
+  "decay": {
+   "value": "1.60 s",
+   "raw": 0.3123682737350464
+  },
+  "size": {
+   "value": "50.0 %",
+   "raw": 0.5
+  },
+  "attack": {
+   "value": "15.6 %",
+   "raw": 0.15600000321865082
+  },
+  "bassmult": {
+   "value": "1.25 X",
+   "raw": 0.5659501552581787
+  },
+  "bassxover": {
+   "value": "500 Hz",
+   "raw": 0.39551815390586853
+  },
+  "highshelf": {
+   "value": "-12.10 dB",
+   "raw": 0.4959999918937683
+  },
+  "highfreq": {
+   "value": "7500 Hz",
+   "raw": 0.5689306855201721
+  },
+  "earlydiffusion": {
+   "value": "75.0 %",
+   "raw": 0.75
+  },
+  "latediffusion": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "modrate": {
+   "value": "1.50 Hz",
+   "raw": 0.14141415059566498
+  },
+  "moddepth": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "highcut": {
+   "value": "3600 Hz",
+   "raw": 0.37125587463378906
+  },
+  "lowcut": {
+   "value": "10 Hz",
+   "raw": 0.0
+  },
+  "colormode": {
+   "value": "now",
+   "raw": 1.0
+  },
+  "reverbmode": {
+   "value": "Ambience",
+   "raw": 0.2916666567325592
+  },
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}

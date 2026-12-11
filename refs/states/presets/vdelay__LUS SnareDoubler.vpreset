@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaDelay pluginVersion="2.0.8" presetName="LUS SnareDoubler" Mix="1.0"
+               DelayStyle="0.2039999961853027" DelayLSync="0.25" DelayLNote="0.2857142984867096"
+               DelayL_Ms="0.04699999839067459" DelayRSync="0.25" DelayRNote="0.2857142984867096"
+               DelayR_Ms="0.03700000047683716" DelaySpread="0.5" DelaySpacing="0.5"
+               DelayRatio="0.6141414046287537" RepeatSwell="1.0" TapA="1.0"
+               TapB="1.0" TapC="1.0" TapD="1.0" Feedback="0.0" Width="1.0" DriveIn="0.6679999828338623"
+               Age="0.7319999933242798" Diffusion="0.3039999902248383" DiffSize="1.0"
+               LowCut="0.06800000369548798" HighCut="0.2720000147819519" ModRate="0.2738341093063354"
+               ModDepth="0.5" Wow="0.3560000061988831" Flutter="0.7960000038146973"
+               FreqShift="0.5" FreqDetune="0.5799999833106995" PitchShift="0.5"
+               PitchDetune="0.5" Mode="0.0416666679084301" Era="0.6666666865348816"
+               Ducking="0.0" Reserved2="0.0" Reserved3="0.0" Reserved4="0.0"/>

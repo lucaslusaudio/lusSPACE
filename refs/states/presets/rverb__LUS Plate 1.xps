@@ -1,0 +1,23 @@
+<PresetXMLTree version="2">
+    <Preset Name="LUS Plate 1" GenericType="RRVB">
+        <PresetHeader>
+            <PluginName>RVerb</PluginName>
+            <PluginSubComp>RRFS</PluginSubComp>
+            <PluginVersion>13.0.0.129</PluginVersion>
+            <ReadOnly>false</ReadOnly>
+        </PresetHeader>
+        <PresetData Setup="CURRENT">
+            <Parameters Type="RealWorld">3 0 2.75 100 0 0 10 1.6000000000000000888 0.36999999999999999556 0.36999999999999999556
+215 1794 0.70999999999999996447 0.10100000000000000644 1 * * 34.799999999999997158 -8.5
+-2.8999999999999999112 223 2515.5999999999999091 5.5752038998174022583e-17 1988 7 0 2 40
+1 2.2700000000000000178 2.4551667565483930034 50 4 -20.300000000000000711 2 1.5 2623
+-6 1 0.8499999999999999778 1 9 * 1 1 1
+1 -1 5 31.300000000000000711 3.5 0 1 1 80
+-30.199999999999999289 1 0 184 0 0 0 * *
+* 0 * * * 0 200 1 1
+0 * * * * * * * *
+* * * * * * * 0 1
+0 1 0 0 * </Parameters>
+        </PresetData>
+    </Preset>
+</PresetXMLTree>

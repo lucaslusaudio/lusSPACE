@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaVintageVerb pluginVersion="2.1.2" presetName="LUS Chamber" Mix="1.0" PreDelay="0.1854784488677979"
+                     Decay="0.298359602689743" Size="1.0" Attack="0.3499999940395355"
+                     BassMult="0.4853617548942566" BassXover="0.4489361941814423"
+                     HighShelf="0.5" HighFreq="0.3948822021484375" EarlyDiffusion="1.0"
+                     LateDiffusion="1.0" ModRate="0.06499999761581421" ModDepth="0.3039999902248383"
+                     HighCut="0.5190536379814148" LowCut="0.0" ColorMode="0.6666666865348816"
+                     ReverbMode="0.1666666716337204"/>

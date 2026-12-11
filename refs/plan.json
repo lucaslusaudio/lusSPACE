@@ -1,0 +1,738 @@
+{
+ "buffer_size": 512,
+ "plugins": {
+  "vintageverb": {
+   "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaVintageVerb.vst3"
+  },
+  "valhalladelay": {
+   "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaDelay.vst3"
+  },
+  "hdelay": {
+   "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+   "shell": "H-Delay Stereo"
+  },
+  "mannydelay": {
+   "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+   "shell": "MannyM Delay Stereo"
+  },
+  "mannyreverb": {
+   "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+   "shell": "MannyM Reverb Stereo"
+  },
+  "rverb": {
+   "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+   "shell": "RVerb Stereo"
+  },
+  "capitol": {
+   "path": "C:/Program Files/Common Files/VST3/uaudio_capitol_chambers.vst3/Contents/x86_64-win/uaudio_capitol_chambers.vst3"
+  }
+ },
+ "renders": [
+  {
+   "name": "vvv_modos",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "params": {
+    "mix": 100,
+    "predelay": 0,
+    "decay": "1.99 s"
+   },
+   "sweep": {
+    "reverbmode": [
+     "Concert Hall",
+     "Plate",
+     "Room",
+     "Chamber",
+     "Random Space",
+     "Chorus Space",
+     "Ambience",
+     "Bright Hall",
+     "Sanctuary",
+     "Dirty Hall",
+     "Dirty Plate",
+     "Smooth Plate",
+     "Smooth Room",
+     "Smooth Random",
+     "Nonlin",
+     "Chaotic Chamber",
+     "Chaotic Hall",
+     "Chaotic Neutral"
+    ],
+    "colormode": [
+     "seventies",
+     "eighties",
+     "now"
+    ]
+   }
+  },
+  {
+   "name": "vdelay_modos",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "params": {
+    "mix": 100,
+    "delaystyle": "Single",
+    "delaylsync": "Msec",
+    "delayrsync": "Msec",
+    "delayl_ms": 300,
+    "delayr_ms": 300
+   },
+   "sweep": {
+    "mode": [
+     "Tape",
+     "HiFi",
+     "BBD",
+     "Digital",
+     "Ghost",
+     "Pitch",
+     "RevPitch",
+     "BBDuck",
+     "Clarity",
+     "DuckTape",
+     "PitchDuck",
+     "LoFi",
+     "Quartz",
+     "PhaserDDL"
+    ],
+    "feedback": [
+     0,
+     50,
+     80
+    ]
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "vdelay_drive",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "params": {
+    "mix": 100,
+    "delaystyle": "Single",
+    "delaylsync": "Msec",
+    "delayrsync": "Msec",
+    "delayl_ms": 300,
+    "delayr_ms": 300,
+    "feedback": 0
+   },
+   "sweep": {
+    "mode": [
+     "Tape",
+     "HiFi",
+     "BBD",
+     "Digital",
+     "Ghost",
+     "Pitch",
+     "RevPitch",
+     "BBDuck",
+     "Clarity",
+     "DuckTape",
+     "PitchDuck",
+     "LoFi",
+     "Quartz",
+     "PhaserDDL"
+    ],
+    "drivein": [
+     12,
+     24
+    ]
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "hdelay",
+   "plugin": "hdelay",
+   "kind": "delay",
+   "params": {
+    "mix": 100,
+    "sync": "ms ",
+    "delay_sec": 300,
+    "pingpong": "Stereo ",
+    "hipass": "raw:0.0",
+    "lopass": "raw:1.0",
+    "depth": 0
+   },
+   "sweep": {
+    "lofi": [
+     "HiFi ",
+     "LoFi "
+    ],
+    "analog": [
+     "Off ",
+     "Mod1 ",
+     "Mod2 ",
+     "Mod3 ",
+     "Mod4 "
+    ],
+    "feedback": [
+     0,
+     50,
+     80
+    ]
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "mannyd_fb0",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "params": {
+    "dry_wet": 100,
+    "verb_on_off": "Off ",
+    "doubler_on_off": "Off ",
+    "phaser_on_off": "Off ",
+    "distortion_on_off": "Off ",
+    "fdbk_left": 0,
+    "fdbk_right": 0
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ],
+   "state": "states/mannyd_300ms.state"
+  },
+  {
+   "name": "mannyd_fb50",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "params": {
+    "dry_wet": 100,
+    "verb_on_off": "Off ",
+    "doubler_on_off": "Off ",
+    "phaser_on_off": "Off ",
+    "distortion_on_off": "Off ",
+    "fdbk_left": 50,
+    "fdbk_right": 50
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ],
+   "state": "states/mannyd_300ms.state"
+  },
+  {
+   "name": "mannyd_fb80",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "params": {
+    "dry_wet": 100,
+    "verb_on_off": "Off ",
+    "doubler_on_off": "Off ",
+    "phaser_on_off": "Off ",
+    "distortion_on_off": "Off ",
+    "fdbk_left": 80,
+    "fdbk_right": 80
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ],
+   "state": "states/mannyd_300ms.state"
+  },
+  {
+   "name": "mannyd_dist",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "params": {
+    "dry_wet": 100,
+    "verb_on_off": "Off ",
+    "doubler_on_off": "Off ",
+    "phaser_on_off": "Off ",
+    "fdbk_left": 0,
+    "fdbk_right": 0,
+    "distortion_on_off": "On "
+   },
+   "sweep": {
+    "distortion_send": [
+     0,
+     50,
+     100
+    ]
+   },
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ],
+   "state": "states/mannyd_300ms.state"
+  },
+  {
+   "name": "lus_vvv_70s",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_70s.state"
+  },
+  {
+   "name": "lus_vvv_chamber",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_chamber.state"
+  },
+  {
+   "name": "lus_vvv_drums-1",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_drums-1.state"
+  },
+  {
+   "name": "lus_vvv_drums-plate",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_drums-plate.state"
+  },
+  {
+   "name": "lus_vvv_hall-1",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_hall-1.state"
+  },
+  {
+   "name": "lus_vvv_vocal-chamber",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_vocal-chamber.state"
+  },
+  {
+   "name": "lus_vvv_chorusverb",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/lus_vvv_chorusverb.state"
+  },
+  {
+   "name": "lus_vdelay_4dly",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_4dly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_vdelay_8d",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_8d.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_vdelay_distortiondly",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_distortiondly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_vdelay_hifi-pingpong",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_hifi-pingpong.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_vdelay_pitchdly",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_pitchdly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_vdelay_snaredoubler",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_snaredoubler.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_vdelay_widedly",
+   "plugin": "valhalladelay",
+   "kind": "delay",
+   "state": "states/lus_vdelay_widedly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_capitol_1",
+   "plugin": "capitol",
+   "kind": "reverb",
+   "state": "states/lus_capitol_1.state"
+  },
+  {
+   "name": "lus_capitol_2",
+   "plugin": "capitol",
+   "kind": "reverb",
+   "state": "states/lus_capitol_2.state"
+  },
+  {
+   "name": "lus_capitol_3",
+   "plugin": "capitol",
+   "kind": "reverb",
+   "state": "states/lus_capitol_3.state"
+  },
+  {
+   "name": "lus_capitol_chamber-1",
+   "plugin": "capitol",
+   "kind": "reverb",
+   "state": "states/lus_capitol_chamber-1.state"
+  },
+  {
+   "name": "lus_capitol_drums-1",
+   "plugin": "capitol",
+   "kind": "reverb",
+   "state": "states/lus_capitol_drums-1.state"
+  },
+  {
+   "name": "lus_capitol_vocal-f-1",
+   "plugin": "capitol",
+   "kind": "reverb",
+   "state": "states/lus_capitol_vocal-f-1.state"
+  },
+  {
+   "name": "lus_hdelay_slap-2",
+   "plugin": "hdelay",
+   "kind": "delay",
+   "state": "states/lus_hdelay_slap-2.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_hdelay_slap-vocal",
+   "plugin": "hdelay",
+   "kind": "delay",
+   "state": "states/lus_hdelay_slap-vocal.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_hdelay_word-dly-halfnote",
+   "plugin": "hdelay",
+   "kind": "delay",
+   "state": "states/lus_hdelay_word-dly-halfnote.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_rverb_echoverb",
+   "plugin": "rverb",
+   "kind": "reverb",
+   "state": "states/lus_rverb_echoverb.state"
+  },
+  {
+   "name": "lus_rverb_hall-1",
+   "plugin": "rverb",
+   "kind": "reverb",
+   "state": "states/lus_rverb_hall-1.state"
+  },
+  {
+   "name": "lus_rverb_hall-2",
+   "plugin": "rverb",
+   "kind": "reverb",
+   "state": "states/lus_rverb_hall-2.state"
+  },
+  {
+   "name": "lus_rverb_plate-1",
+   "plugin": "rverb",
+   "kind": "reverb",
+   "state": "states/lus_rverb_plate-1.state"
+  },
+  {
+   "name": "lus_rverb_resoverb",
+   "plugin": "rverb",
+   "kind": "reverb",
+   "state": "states/lus_rverb_resoverb.state"
+  },
+  {
+   "name": "lus_mannyr_chamber-1",
+   "plugin": "mannyreverb",
+   "kind": "reverb",
+   "state": "states/lus_mannyr_chamber-1.state"
+  },
+  {
+   "name": "lus_mannyr_hall-1",
+   "plugin": "mannyreverb",
+   "kind": "reverb",
+   "state": "states/lus_mannyr_hall-1.state"
+  },
+  {
+   "name": "lus_mannyr_large-room",
+   "plugin": "mannyreverb",
+   "kind": "reverb",
+   "state": "states/lus_mannyr_large-room.state"
+  },
+  {
+   "name": "lus_mannyd_diffuse-dly",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "state": "states/lus_mannyd_diffuse-dly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_mannyd_distdly",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "state": "states/lus_mannyd_distdly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_mannyd_dlyverb",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "state": "states/lus_mannyd_dlyverb.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_mannyd_ssdly",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "state": "states/lus_mannyd_ssdly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_mannyd_space-dly",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "state": "states/lus_mannyd_space-dly.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  },
+  {
+   "name": "lus_mannyd_vocal-1",
+   "plugin": "mannydelay",
+   "kind": "delay",
+   "state": "states/lus_mannyd_vocal-1.state",
+   "signals": [
+    "silence",
+    "imp",
+    "imp_L",
+    "imp2",
+    "sweep",
+    "burst_30",
+    "burst_18",
+    "burst_6",
+    "snare",
+    "vox"
+   ]
+  }
+ ]
+}

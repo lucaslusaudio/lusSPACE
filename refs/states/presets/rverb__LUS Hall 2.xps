@@ -1,0 +1,23 @@
+<PresetXMLTree version="2">
+    <Preset Name="LUS Hall 2" GenericType="RRVB">
+        <PresetHeader>
+            <PluginName>RVerb</PluginName>
+            <PluginSubComp>RRFS</PluginSubComp>
+            <PluginVersion>13.0.0.129</PluginVersion>
+            <ReadOnly>false</ReadOnly>
+        </PresetHeader>
+        <PresetData Setup="CURRENT">
+            <Parameters Type="RealWorld">1 2 2.0200000000000000178 100 0 0 7 1.6000000000000000888 1 0.5999999999999999778
+492 2008 0.70999999999999996447 0.28700000000000003286 1 * * 51.600000000000001421 -1.6000000000000000888
+-10.699999999999999289 148 5723.1000000000003638 0 1988 7 0 1 10.019999999999999574
+1 3 13.770222171659298738 9027.5 0 -9.9000000000000003553 2 1.5 2885
+-3.5 1 0.8499999999999999778 0.22000000000000000111 0 * 1 1 1
+0 -1 0 0 3.5 0 1 2 80
+-40 3 0 340 -0.5 1 0.2999999999999999889 * *
+* 0 * * * 0 200 1 1
+0 * * * * * * * *
+* * * * * * * 0 1
+0 1 0 0 * </Parameters>
+        </PresetData>
+    </Preset>
+</PresetXMLTree>

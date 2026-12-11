@@ -1,0 +1,66 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+  "shell": "MannyM Reverb Stereo",
+  "name": "MannyM Reverb Stereo",
+  "version": "13.0.0.129",
+  "manufacturer_name": "Waves",
+  "reported_latency_samples": 1
+ },
+ "preset": "LUS Large Room.xps",
+ "notes": "",
+ "params": {
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  },
+  "bank": {
+   "value": "Full Reset",
+   "raw": 0.0
+  },
+  "input": {
+   "value": "0.0 dB",
+   "raw": 0.5
+  },
+  "reverb_amount": {
+   "value": "100 ",
+   "raw": 1.0
+  },
+  "lows": {
+   "value": "0.0 ",
+   "raw": 0.5
+  },
+  "mids": {
+   "value": "0.0 ",
+   "raw": 0.5
+  },
+  "highs": {
+   "value": "-9.4 ",
+   "raw": 0.406000018119812
+  },
+  "comp": {
+   "value": "27.6 ",
+   "raw": 0.2760000228881836
+  },
+  "phaser": {
+   "value": "0.0 ",
+   "raw": 0.0
+  },
+  "phaser_rate": {
+   "value": "0.08 Hz",
+   "raw": 0.33428651094436646
+  },
+  "distortion": {
+   "value": "21.0 ",
+   "raw": 0.21000000834465027
+  },
+  "dry_wet": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "output": {
+   "value": "0.0 dB",
+   "raw": 0.5
+  }
+ }
+}

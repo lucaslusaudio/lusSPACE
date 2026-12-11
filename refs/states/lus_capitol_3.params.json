@@ -1,0 +1,70 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/uaudio_capitol_chambers.vst3/Contents/x86_64-win/uaudio_capitol_chambers.vst3",
+  "shell": null,
+  "name": "UADx Capitol Chambers",
+  "version": "1.0.9",
+  "manufacturer_name": "Universal Audio (UADx)",
+  "reported_latency_samples": 159
+ },
+ "preset": "LUS 3.json",
+ "notes": null,
+ "params": {
+  "chambers": {
+   "value": "7",
+   "raw": 1.0
+  },
+  "microphones": {
+   "value": "SM80",
+   "raw": 0.6666666865348816
+  },
+  "position": {
+   "value": "8.5",
+   "raw": 0.8455810546875
+  },
+  "predelay": {
+   "value": "0 ms",
+   "raw": 0.0
+  },
+  "decay": {
+   "value": "1.0",
+   "raw": 0.0999755859375
+  },
+  "filter": {
+   "value": "Off",
+   "raw": 0.0
+  },
+  "bass": {
+   "value": "0.0 dB",
+   "raw": 0.5
+  },
+  "mid": {
+   "value": "0.0 dB",
+   "raw": 0.5
+  },
+  "treble": {
+   "value": "-0.5 dB",
+   "raw": 0.475006103515625
+  },
+  "mix": {
+   "value": "83 %",
+   "raw": 0.9649658203125
+  },
+  "wet_solo": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "width": {
+   "value": "99 %",
+   "raw": 0.9949951171875
+  },
+  "power": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "master_bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}

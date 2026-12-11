@@ -1,0 +1,70 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/uaudio_capitol_chambers.vst3/Contents/x86_64-win/uaudio_capitol_chambers.vst3",
+  "shell": null,
+  "name": "UADx Capitol Chambers",
+  "version": "1.0.9",
+  "manufacturer_name": "Universal Audio (UADx)",
+  "reported_latency_samples": 159
+ },
+ "preset": "LUS Vocal F 1.json",
+ "notes": null,
+ "params": {
+  "chambers": {
+   "value": "2",
+   "raw": 0.0
+  },
+  "microphones": {
+   "value": "C37A",
+   "raw": 1.0
+  },
+  "position": {
+   "value": "5.2",
+   "raw": 0.522064208984375
+  },
+  "predelay": {
+   "value": "17 ms",
+   "raw": 0.22500000894069672
+  },
+  "decay": {
+   "value": "3.8",
+   "raw": 0.3799999952316284
+  },
+  "filter": {
+   "value": "139 Hz",
+   "raw": 0.2800000011920929
+  },
+  "bass": {
+   "value": "-4.0 dB",
+   "raw": 0.30000001192092896
+  },
+  "mid": {
+   "value": "-0.2 dB",
+   "raw": 0.489990234375
+  },
+  "treble": {
+   "value": "0.0 dB",
+   "raw": 0.5
+  },
+  "mix": {
+   "value": "15 %",
+   "raw": 0.5
+  },
+  "wet_solo": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "width": {
+   "value": "100 %",
+   "raw": 1.0
+  },
+  "power": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "master_bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaDelay pluginVersion="2.0.8" presetName="LUS PitchDly" Mix="1.0" DelayStyle="0.4000000059604645"
+               DelayLSync="0.5" DelayLNote="0.4930000007152557" DelayL_Ms="0.5519999861717224"
+               DelayRSync="0.5" DelayRNote="0.3479999899864197" DelayR_Ms="0.25"
+               DelaySpread="0.5199999809265137" DelaySpacing="0.5" DelayRatio="1.0"
+               RepeatSwell="1.0" TapA="1.0" TapB="1.0" TapC="1.0" TapD="1.0"
+               Feedback="0.3009999990463257" Width="1.0" DriveIn="0.0" Age="1.0"
+               Diffusion="0.0" DiffSize="0.4339999854564667" LowCut="0.0989999994635582"
+               HighCut="0.7279999852180481" ModRate="0.1459999978542328" ModDepth="0.5440000295639038"
+               Wow="0.6000000238418579" Flutter="0.5" FreqShift="0.5" FreqDetune="0.5799999833106995"
+               PitchShift="0.4970000088214874" PitchDetune="0.4350000023841858"
+               Mode="0.25" Era="0.6666666865348816" Ducking="0.0" Reserved2="0.0"
+               Reserved3="0.0" Reserved4="0.0"/>

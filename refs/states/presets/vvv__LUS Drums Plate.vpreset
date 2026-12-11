@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaVintageVerb pluginVersion="2.1.2" presetName="LUS Drums Plate" Mix="1.0"
+                     PreDelay="0.0" Decay="0.2825995981693268" Size="0.800000011920929"
+                     Attack="0.0" BassMult="0.6230387687683105" BassXover="0.8519999980926514"
+                     HighShelf="1.0" HighFreq="1.0" EarlyDiffusion="1.0" LateDiffusion="1.0"
+                     ModRate="0.111111119389534" ModDepth="0.1920000016689301" HighCut="0.4392048716545105"
+                     LowCut="0.0" ColorMode="1.0" ReverbMode="0.0833333358168602"/>

@@ -1,0 +1,134 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+  "shell": "MannyM Delay Stereo",
+  "name": "MannyM Delay Stereo",
+  "version": "13.0.0.129",
+  "manufacturer_name": "Waves",
+  "reported_latency_samples": 64
+ },
+ "preset": "LUS SSDly.xps",
+ "notes": "from MMDX Host -> ms DIFF [(15, '15', '16'), (36, '17', '18')]",
+ "params": {
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  },
+  "bank": {
+   "value": "Manny's Defaults",
+   "raw": 0.0
+  },
+  "input": {
+   "value": "0.0 dB",
+   "raw": 0.5
+  },
+  "delay_left_ms": {
+   "value": "900 ms",
+   "raw": 0.44999998807907104
+  },
+  "delay_left_tempo": {
+   "value": "1/4D ",
+   "raw": 0.8333333134651184
+  },
+  "delay_right_ms": {
+   "value": "1800 ms",
+   "raw": 0.8999999761581421
+  },
+  "delay_right_tempo": {
+   "value": "1/2D ",
+   "raw": 0.9444444179534912
+  },
+  "fdbk_left": {
+   "value": "49.6 ",
+   "raw": 0.4960000216960907
+  },
+  "fdbk_right": {
+   "value": "49.6 ",
+   "raw": 0.4960000216960907
+  },
+  "dry_wet": {
+   "value": "100.0 ",
+   "raw": 1.0
+  },
+  "delay_link": {
+   "value": "Off ",
+   "raw": 0.0
+  },
+  "mode": {
+   "value": "ms ",
+   "raw": 0.0
+  },
+  "hp": {
+   "value": "197 Hz",
+   "raw": 0.35100170969963074
+  },
+  "lp": {
+   "value": "7716 Hz",
+   "raw": 0.8589939475059509
+  },
+  "hp_lp_link": {
+   "value": "Off ",
+   "raw": 0.0
+  },
+  "verb_size": {
+   "value": "73.3 %",
+   "raw": 0.7300000190734863
+  },
+  "verb_level": {
+   "value": "77.6 ",
+   "raw": 0.7760000228881836
+  },
+  "verb_on_off": {
+   "value": "On ",
+   "raw": 1.0
+  },
+  "distortion_send": {
+   "value": "47.7 ",
+   "raw": 0.47700002789497375
+  },
+  "distortion_width": {
+   "value": "99.0 ",
+   "raw": 0.9900000691413879
+  },
+  "distortion_level": {
+   "value": "68.0 ",
+   "raw": 0.6800000071525574
+  },
+  "distortion_on_off": {
+   "value": "On ",
+   "raw": 1.0
+  },
+  "doubler_detune": {
+   "value": "8 Cents",
+   "raw": 0.5400000214576721
+  },
+  "doubler_level": {
+   "value": "50.0 ",
+   "raw": 0.5
+  },
+  "doubler_on_off": {
+   "value": "Off ",
+   "raw": 0.0
+  },
+  "phaser_rate": {
+   "value": "0.34 Hz",
+   "raw": 0.508739173412323
+  },
+  "phaser_level": {
+   "value": "25.9 ",
+   "raw": 0.2590000033378601
+  },
+  "phaser_on_off": {
+   "value": "On ",
+   "raw": 1.0
+  },
+  "monitor": {
+   "value": "L+R ",
+   "raw": 0.5
+  },
+  "output": {
+   "value": "-2.1 dB",
+   "raw": 0.44166669249534607
+  }
+ }
+}

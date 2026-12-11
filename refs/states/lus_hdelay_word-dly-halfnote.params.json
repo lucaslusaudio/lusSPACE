@@ -1,0 +1,86 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+  "shell": "H-Delay Stereo",
+  "name": "H-Delay Stereo",
+  "version": "13.0.0.129",
+  "manufacturer_name": "Waves",
+  "reported_latency_samples": 0
+ },
+ "preset": "LUS Word Dly halfnote.xps",
+ "notes": " sync 1 -> ms",
+ "params": {
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  },
+  "bank": {
+   "value": "Full Reset",
+   "raw": 0.0
+  },
+  "delay_sec": {
+   "value": "1000 ms",
+   "raw": 0.6446188688278198
+  },
+  "delay_bpm": {
+   "value": "1/2 ",
+   "raw": 0.8421053290367126
+  },
+  "feedback": {
+   "value": "60 ",
+   "raw": 0.30000001192092896
+  },
+  "pingpong": {
+   "value": "PingPong ",
+   "raw": 1.0
+  },
+  "sync": {
+   "value": "ms ",
+   "raw": 1.0
+  },
+  "mix": {
+   "value": "100 ",
+   "raw": 1.0
+  },
+  "output": {
+   "value": "18.0 dB",
+   "raw": 1.0
+  },
+  "analog": {
+   "value": "Off ",
+   "raw": 0.0
+  },
+  "lofi": {
+   "value": "HiFi ",
+   "raw": 0.0
+  },
+  "rate": {
+   "value": "0.10 Hz",
+   "raw": 0.0
+  },
+  "depth": {
+   "value": "0 %",
+   "raw": 0.0
+  },
+  "hipass": {
+   "value": "493Hz ",
+   "raw": 0.46742570400238037
+  },
+  "lopass": {
+   "value": "9.21kHz ",
+   "raw": 0.8876886367797852
+  },
+  "phase_l": {
+   "value": "+ ",
+   "raw": 0.0
+  },
+  "phase_r": {
+   "value": "+ ",
+   "raw": 0.0
+  },
+  "bpm": {
+   "value": "120 BPM",
+   "raw": 0.3333333432674408
+  }
+ }
+}

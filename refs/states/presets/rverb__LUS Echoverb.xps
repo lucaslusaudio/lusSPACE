@@ -1,0 +1,23 @@
+<PresetXMLTree version="2">
+    <Preset Name="LUS Echoverb" GenericType="RRVB">
+        <PresetHeader>
+            <PluginName>RVerb</PluginName>
+            <PluginSubComp>RRFS</PluginSubComp>
+            <PluginVersion>13.0.0.129</PluginVersion>
+            <ReadOnly>false</ReadOnly>
+        </PresetHeader>
+        <PresetData Setup="CURRENT">
+            <Parameters Type="RealWorld">3 0 2.0200000000000000178 100 0 0 10 1.6000000000000000888 1 0.5999999999999999778
+492 2008 0.48999999999999999112 0.28700000000000003286 1 * * 29.800000000000000711 -3.3999999999999999112
+-10.699999999999999289 146 5723.1000000000003638 0 1988 7 0 1 40
+1 2 13.770222171659298738 9027.5 0 -40 2 1.5 2885
+-3.5 1 0.8499999999999999778 0.22000000000000000111 17.300000000000000711 * 1 1 1
+0 -1 10 30.800000000000000711 3.5 1 1 0 80
+-30.199999999999999289 3 0 340 -0.5 1 0.5999999999999999778 * *
+* 0 * * * 0 200 1 1
+0 * * * * * * * *
+* * * * * * * 0 1
+0 1 0 0 * </Parameters>
+        </PresetData>
+    </Preset>
+</PresetXMLTree>

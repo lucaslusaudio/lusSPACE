@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaVintageVerb pluginVersion="2.1.2" presetName="LUS HALL 1" Mix="1.0" PreDelay="0.4580000042915344"
+                     Decay="0.3400000035762787" Size="1.0" Attack="0.5" BassMult="0.6230387687683105"
+                     BassXover="0.4447011053562164" HighShelf="0.0" HighFreq="0.5"
+                     EarlyDiffusion="1.0" LateDiffusion="1.0" ModRate="0.2454545646905899"
+                     ModDepth="0.8320000171661377" HighCut="0.5905388593673706" LowCut="0.0"
+                     ColorMode="0.3333333432674408" ReverbMode="0.0416666679084301"/>

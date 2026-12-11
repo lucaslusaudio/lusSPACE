@@ -1,0 +1,98 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 13.0_x64.vst3",
+  "shell": "RVerb Stereo",
+  "name": "RVerb Stereo",
+  "version": "13.0.0.129",
+  "manufacturer_name": "Waves",
+  "reported_latency_samples": 0
+ },
+ "preset": "LUS Resoverb.xps",
+ "notes": " DIFF [(52, '0.43699999999999999956', '0.43800000000000000044')]",
+ "params": {
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  },
+  "bank": {
+   "value": "Renaissance Reverb Full Reset",
+   "raw": 0.0
+  },
+  "predelay": {
+   "value": "29.8 ms",
+   "raw": 0.59312504529953
+  },
+  "time": {
+   "value": "1.96 Sec",
+   "raw": 0.5615990161895752
+  },
+  "size": {
+   "value": "62.0 ",
+   "raw": 0.6163636445999146
+  },
+  "diffusion": {
+   "value": "30.8 ",
+   "raw": 0.30800002813339233
+  },
+  "decay": {
+   "value": "1.55 ",
+   "raw": 0.4372294545173645
+  },
+  "early_ref": {
+   "value": "-3.3 dB ",
+   "raw": 0.9175000190734863
+  },
+  "reverb_mix": {
+   "value": "0.0 dB ",
+   "raw": 1.0
+  },
+  "wet_dry": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "gain": {
+   "value": "0.0 dB",
+   "raw": 1.0
+  },
+  "dmp_low_f_ratio": {
+   "value": "1.00 ",
+   "raw": 0.4736842215061188
+  },
+  "dmp_hi_f_ratio": {
+   "value": "0.60 ",
+   "raw": 0.2631579041481018
+  },
+  "dmp_low_f_freq": {
+   "value": "492 Hz",
+   "raw": 0.7439225912094116
+  },
+  "dmp_hi_f_freq": {
+   "value": "2008 Hz",
+   "raw": 0.22898148000240326
+  },
+  "eq_low_f_gain": {
+   "value": "-4.5 dB",
+   "raw": 0.5416666865348816
+  },
+  "eq_hi_f_gain": {
+   "value": "-10.7 dB",
+   "raw": 0.36944445967674255
+  },
+  "eq_low_f_freq": {
+   "value": "139 Hz",
+   "raw": 0.46944743394851685
+  },
+  "eq_hi_f_freq": {
+   "value": "5723 Hz",
+   "raw": 0.5729997754096985
+  },
+  "decorrelation": {
+   "value": "Var: 0 ",
+   "raw": 0.0
+  },
+  "reverb_type": {
+   "value": "ResoVerb ",
+   "raw": 1.0
+  }
+ }
+}

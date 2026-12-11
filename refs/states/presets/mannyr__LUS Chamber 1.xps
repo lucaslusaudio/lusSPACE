@@ -1,0 +1,15 @@
+<PresetXMLTree version="2">
+    <Preset Name="LUS Chamber 1" GenericType="MMRV">
+        <PresetHeader>
+            <PluginName>MannyM-Reverb</PluginName>
+            <PluginSubComp>MMRS</PluginSubComp>
+            <PluginVersion>13.0.0.129</PluginVersion>
+            <ReadOnly>false</ReadOnly>
+        </PresetHeader>
+        <PresetData Setup="CURRENT">
+            <Parameters Type="RealWorld">0 0 * * * * * 10 0 0
+* 0 * 2 45 81.099999999999994316 20 -16.199999999999999289 50.5
+-13.599999999999999645 9.0999999999999996447 0 0 100 85 0 0.080000000000000001665 </Parameters>
+        </PresetData>
+    </Preset>
+</PresetXMLTree>

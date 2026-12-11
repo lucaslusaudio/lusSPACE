@@ -1,0 +1,170 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaDelay.vst3",
+  "shell": null,
+  "name": "ValhallaDelay",
+  "version": "2.0.8",
+  "manufacturer_name": "Valhalla DSP, LLC",
+  "reported_latency_samples": 0
+ },
+ "preset": "LUS SnareDoubler.vpreset",
+ "notes": null,
+ "params": {
+  "mix": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "delaystyle": {
+   "value": "Dual",
+   "raw": 0.20399999618530273
+  },
+  "delaylsync": {
+   "value": "Msec",
+   "raw": 0.25
+  },
+  "delaylnote": {
+   "value": "1/16",
+   "raw": 0.2857142984867096
+  },
+  "delayl_ms": {
+   "value": "47.0 ms",
+   "raw": 0.04699999839067459
+  },
+  "delayrsync": {
+   "value": "Msec",
+   "raw": 0.25
+  },
+  "delayrnote": {
+   "value": "1/16",
+   "raw": 0.2857142984867096
+  },
+  "delayr_ms": {
+   "value": "37.0 ms",
+   "raw": 0.03700000047683716
+  },
+  "delayspread": {
+   "value": "0.0 ms",
+   "raw": 0.5
+  },
+  "delayspacing": {
+   "value": "0.0 %",
+   "raw": 0.5
+  },
+  "delayratio": {
+   "value": "61.8 %",
+   "raw": 0.6141414046287537
+  },
+  "repeatswell": {
+   "value": "Swell",
+   "raw": 1.0
+  },
+  "tapa": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "tapb": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "tapc": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "tapd": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "feedback": {
+   "value": "0.0 %",
+   "raw": 0.0
+  },
+  "width": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "drivein": {
+   "value": "16.0 dB",
+   "raw": 0.6679999828338623
+  },
+  "age": {
+   "value": "73.2 %",
+   "raw": 0.7319999933242798
+  },
+  "diffusion": {
+   "value": "30.4 %",
+   "raw": 0.30399999022483826
+  },
+  "diffsize": {
+   "value": "100.0 %",
+   "raw": 1.0
+  },
+  "lowcut": {
+   "value": "150 Hz",
+   "raw": 0.06800000369548798
+  },
+  "highcut": {
+   "value": "5590 Hz",
+   "raw": 0.2720000147819519
+  },
+  "modrate": {
+   "value": "0.50 Hz",
+   "raw": 0.27383410930633545
+  },
+  "moddepth": {
+   "value": "50.0 %",
+   "raw": 0.5
+  },
+  "wow": {
+   "value": "35.6 %",
+   "raw": 0.35600000619888306
+  },
+  "flutter": {
+   "value": "79.6 %",
+   "raw": 0.7960000038146973
+  },
+  "freqshift": {
+   "value": "0.0 Hz",
+   "raw": 0.5
+  },
+  "freqdetune": {
+   "value": "0.10 Hz",
+   "raw": 0.5799999833106995
+  },
+  "pitchshift": {
+   "value": "0.00 semi",
+   "raw": 0.5
+  },
+  "pitchdetune": {
+   "value": "0.0 cents",
+   "raw": 0.5
+  },
+  "mode": {
+   "value": "Tape",
+   "raw": 0.0416666679084301
+  },
+  "era": {
+   "value": "Present",
+   "raw": 0.6666666865348816
+  },
+  "ducking": {
+   "value": "0.0 %",
+   "raw": 0.0
+  },
+  "reserved2": {
+   "value": "0.0 %",
+   "raw": 0.0
+  },
+  "reserved3": {
+   "value": "0.0",
+   "raw": 0.0
+  },
+  "reserved4": {
+   "value": "0.0",
+   "raw": 0.0
+  },
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaVintageVerb pluginVersion="2.1.2" presetName="LUS DRUMS 1" Mix="1.0" PreDelay="0.0"
+                     Decay="0.3123682737350464" Size="0.5" Attack="0.1560000032186508"
+                     BassMult="0.5659501552581787" BassXover="0.3955181539058685"
+                     HighShelf="0.4959999918937683" HighFreq="0.5689306855201721"
+                     EarlyDiffusion="0.75" LateDiffusion="1.0" ModRate="0.141414150595665"
+                     ModDepth="1.0" HighCut="0.3712558746337891" LowCut="0.0" ColorMode="1.0"
+                     ReverbMode="0.2916666567325592"/>

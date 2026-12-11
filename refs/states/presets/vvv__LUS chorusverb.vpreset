@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaVintageVerb pluginVersion="2.1.2" presetName="#LUS chorusverb" Mix="1.0"
+                     PreDelay="0.1854784488677979" Decay="0.3429999947547913" Size="0.3499999940395355"
+                     Attack="0.1000000014901161" BassMult="0.6230387687683105" BassXover="0.590474009513855"
+                     HighShelf="1.0" HighFreq="1.0" EarlyDiffusion="1.0" LateDiffusion="1.0"
+                     ModRate="0.111111119389534" ModDepth="0.1920000016689301" HighCut="0.3335114121437073"
+                     LowCut="0.0" ColorMode="1.0" ReverbMode="0.25"/>

@@ -1,0 +1,70 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/uaudio_capitol_chambers.vst3/Contents/x86_64-win/uaudio_capitol_chambers.vst3",
+  "shell": null,
+  "name": "UADx Capitol Chambers",
+  "version": "1.0.9",
+  "manufacturer_name": "Universal Audio (UADx)",
+  "reported_latency_samples": 159
+ },
+ "preset": "LUS Drums 1.json",
+ "notes": null,
+ "params": {
+  "chambers": {
+   "value": "6",
+   "raw": 0.6666666865348816
+  },
+  "microphones": {
+   "value": "44",
+   "raw": 0.3333333432674408
+  },
+  "position": {
+   "value": "Max",
+   "raw": 1.0
+  },
+  "predelay": {
+   "value": "19 ms",
+   "raw": 0.250030517578125
+  },
+  "decay": {
+   "value": "6.2",
+   "raw": 0.6199951171875
+  },
+  "filter": {
+   "value": "153 Hz",
+   "raw": 0.32288411259651184
+  },
+  "bass": {
+   "value": "-2.8 dB",
+   "raw": 0.360015869140625
+  },
+  "mid": {
+   "value": "-0.2 dB",
+   "raw": 0.489990234375
+  },
+  "treble": {
+   "value": "3.4 dB",
+   "raw": 0.66998291015625
+  },
+  "mix": {
+   "value": "15 %",
+   "raw": 0.5
+  },
+  "wet_solo": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "width": {
+   "value": "100 %",
+   "raw": 1.0
+  },
+  "power": {
+   "value": "On",
+   "raw": 1.0
+  },
+  "master_bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValhallaVintageVerb pluginVersion="2.1.2" presetName="LUS 70's" Mix="1.0" PreDelay="0.2331000715494156"
+                     Decay="0.2980000078678131" Size="1.0" Attack="0.4519999921321869"
+                     BassMult="0.6010620594024658" BassXover="0.4743309915065765"
+                     HighShelf="0.0" HighFreq="0.3651706576347351" EarlyDiffusion="0.6959999799728394"
+                     LateDiffusion="1.0" ModRate="0.141414150595665" ModDepth="0.1879999935626984"
+                     HighCut="0.3335114121437073" LowCut="0.0" ColorMode="0.3333333432674408"
+                     ReverbMode="0.125"/>
