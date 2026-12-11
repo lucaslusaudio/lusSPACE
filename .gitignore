@@ -1,0 +1,7 @@
+# audio gerado: grande e refeito a qualquer momento
+refkit/signals/
+refs/renders/
+*.wav
+__pycache__/
+build/
+build-*/

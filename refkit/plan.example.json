@@ -1,0 +1,18 @@
+{
+ "_comment": "Copie para refs/plan.json. Caminhos de plugin: conferir no Windows. Nomes de parametro: conferir com 'render.py params' (os abaixo sao exemplos e podem nao existir). Tempos de delay sempre em ms: aqui nao existe andamento do projeto.",
+ "buffer_size": 512,
+ "plugins": {
+  "vintageverb": {"path": "C:/Program Files/Common Files/VST3/ValhallaVintageVerb.vst3"},
+  "valhalladelay": {"path": "C:/Program Files/Common Files/VST3/ValhallaDelay.vst3"},
+  "echoboy": {"path": "C:/Program Files/Common Files/VST3/Soundtoys/EchoBoy.vst3"},
+  "waves": {"path": "C:/Program Files/Common Files/VST3/WaveShell1-VST3 15.0_x64.vst3", "shell": "H-Delay Stereo"}
+ },
+ "renders": [
+  {"name": "vvv_modos", "plugin": "vintageverb", "kind": "reverb",
+   "params": {"Mix": 100, "PreDelay": 0, "Decay": 2.0},
+   "sweep": {"ReverbMode": ["Concert Hall", "Plate", "Room", "Chamber"], "ColorMode": ["1970s", "1980s", "Now"]}},
+  {"name": "vvv_meu_vocal", "plugin": "vintageverb", "kind": "reverb", "state": "states/vvv_meu_vocal.state"},
+  {"name": "hdelay_fb", "plugin": "waves", "kind": "delay", "state": "states/hdelay_base.state",
+   "sweep": {"Feedback": [0, 50, 80]}}
+ ]
+}
