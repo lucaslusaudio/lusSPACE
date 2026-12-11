@@ -40,6 +40,10 @@ código, no esquema do lusRACK:
   "preguiçosa"). Também: UAD Capitol Chambers, Waves Rverb, Waves MannyM Reverb.
 - **Delay:** Waves **H-Delay** (textura) e **Valhalla Delay** (limpo). Também: Soundtoys EchoBoy,
   Waves MannyM Delay.
+- **Presets LUS** (11/12/2026): 37 presets do Lucas, com a maioria das sonoridades que ele busca
+  (VintageVerb, RVerb, Capitol, MannyM Reverb/Delay, H-Delay, Valhalla Delay). Estados em
+  `refs/states/`, medições com o prefixo `lus_` em `refs/results/summary.md`.
+- **EchoBoy:** fora por enquanto.
 
 ## Como o trabalho se divide
 

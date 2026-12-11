@@ -331,7 +331,17 @@ def time_variance(d, info, sr, lead, off, length):
 
 # ---------------------------------------------------------------- delay
 
-def find_echoes(y, sr, lead, amp, max_n=24):
+def idle_noise(d, sr):
+    """Energy of the plugin's own noise (hiss, hum) with no input: (highest 2 ms average, mean)."""
+    f = os.path.join(d, 'silence.wav')
+    if not os.path.exists(f):
+        return 0.0, 0.0
+    _, z = read_wav(f)
+    e = np.sum(z[:, z.shape[1] // 3:] ** 2, axis=0)  # the first third may still hold a transient
+    return float(np.max(energy_env(e, sr, 2))), float(np.mean(e))
+
+
+def find_echoes(y, sr, lead, amp, max_n=24, noise=(0.0, 0.0)):
     e = np.sum(y ** 2, axis=0)
     env = energy_env(e, sr, 2)
     after = env.copy()
@@ -339,10 +349,21 @@ def find_echoes(y, sr, lead, amp, max_n=24):
     top = np.max(after)
     if top <= 0:
         return []
-    pk, _ = sps.find_peaks(after, height=top * 10 ** (-70 / 10), distance=int(sr * 0.02),
-                           prominence=top * 10 ** (-80 / 10))
-    # keep peaks that stand out from their neighbourhood (filters ringing are not echoes)
-    good = [p for p in pk if after[p] >= 0.25 * np.max(after[max(lead, p - int(sr * 0.015)):p + int(sr * 0.015)])]
+    # an echo stands above the plugin's own noise and -70 dB, rises at least 8 dB out of what
+    # surrounds it, and is not a ripple in the tail or floor another echo leaves behind
+    floor = max(top * 10 ** (-70 / 10), 2 * noise[0])
+    db = dbp(np.maximum(after, top * 1e-9))
+    pk, _ = sps.find_peaks(db, height=dbp(floor), distance=int(sr * 0.02), prominence=8)
+    g, w = int(sr * 0.012), int(sr * 0.08)
+    good = []
+    for p in pk:
+        if after[p] < 0.25 * np.max(after[max(lead, p - int(sr * 0.015)):p + int(sr * 0.015)]):
+            continue
+        sides = [np.percentile(q, 75) for q in (after[max(lead, p - w):max(lead, p - g)], after[p + g:p + w])
+                 if len(q) > g]
+        if sides and after[p] < 10 ** 0.8 * max(sides):
+            continue
+        good.append(p)
     raw = np.max(np.abs(y), axis=0)
     r = int(sr * 0.003)
     good = [max(lead + 1, p - r) + int(np.argmax(raw[max(lead + 1, p - r):p + r])) for p in good]
@@ -351,7 +372,7 @@ def find_echoes(y, sr, lead, amp, max_n=24):
         prev = good[i - 1] if i else lead
         nxt = good[i + 1] if i + 1 < len(good) else min(p + (p - prev), y.shape[1])
         a, b = (prev + p) // 2, (p + nxt) // 2
-        ee = np.sum(e[a:b])
+        ee = max(np.sum(e[a:b]) - noise[1] * (b - a), EPS)
         lvl = dbp(ee / (2 * amp ** 2))
         bal = np.clip(dbp((np.sum(y[0, a:b] ** 2) + 1e-20) / (np.sum(y[1, a:b] ** 2) + 1e-20)), -60, 60)
         w = env[a:b]
@@ -426,7 +447,8 @@ def analyze_delay(d, meta, png=False):
     y, dry = strip_dry(y, lead, sr, amp)
     if dry:
         notes.append('dry detected in the impulse and removed (render 100% wet for exact numbers)')
-    ech = find_echoes(y, sr, lead, amp)
+    noise = idle_noise(d, sr)
+    ech = find_echoes(y, sr, lead, amp, noise=noise)
     if not ech:
         return {'error': 'no echoes found'}, notes
     for e_ in ech[:8]:
@@ -443,7 +465,7 @@ def analyze_delay(d, meta, png=False):
     if 'imp_L' in sig and os.path.exists(os.path.join(d, 'imp_L.wav')):
         _, z = read_wav(os.path.join(d, 'imp_L.wav'))
         z, _ = strip_dry(z, lead, sr, amp)
-        el = find_echoes(z, sr, lead, amp, 6)
+        el = find_echoes(z, sr, lead, amp, 6, noise)
         lr = [e_['lr_db'] for e_ in el]
         out['from_L_lr_db'] = lr
         out['pingpong'] = bool(len(lr) > 2 and all(abs(v) > 6 for v in lr[:4])

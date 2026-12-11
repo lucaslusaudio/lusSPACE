@@ -1,7 +1,7 @@
 # Checks the measuring kit against systems whose answers are known (synthetic reverbs and delays,
 # and pedalboard's own Delay). Run after any change to analyze.py: python -I refkit/selftest.py
 # Ends with "ALL PASSED" or lists what failed.
-import json, os, shutil, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 import numpy as np
 from scipy import signal as sps
 
@@ -93,9 +93,21 @@ def delay_system(ms, fb, lp_hz=None, drive=None, pingpong=False):
     return fn
 
 
+def hissing(fn_inner, blur_ms, noise_dbfs):
+    """A delay whose output is smeared by a short noise burst and sits on hiss."""
+    def fn(x, sr):
+        g = np.random.default_rng(7)
+        n = int(sr * blur_ms / 1000 * 3)
+        h = g.standard_normal(n) * np.exp(-np.arange(n) / (sr * blur_ms / 1000))
+        h /= np.sqrt(np.sum(h ** 2))
+        y = np.vstack([sps.fftconvolve(c, h)[:x.shape[1]] for c in fn_inner(x, sr)])
+        return y + g.standard_normal(y.shape) * 10 ** (noise_dbfs / 20)
+    return fn
+
+
 def main():
     if not os.path.exists(os.path.join(SIG, 'signals.json')):
-        os.system(f'"{sys.executable}" -I "{os.path.join(HERE, "make_signals.py")}"')
+        subprocess.run([sys.executable, '-I', os.path.join(HERE, 'make_signals.py')], check=True)
     root = tempfile.mkdtemp(prefix='lusspace_selftest_')
     sr = 48000
     try:
@@ -161,6 +173,14 @@ def main():
         check('pitch drift or flutter visible', max(abs(m['pitch_drift_cents'] or 0), m['flutter_cents'] or 0), 2, 40)
         check('tv_db (varying)', m['tv_db'], -40, 6)
 
+        print('Hissing, smeared delay: 320 ms, feedback 0.5 (-6.02 dB), 8 ms blur per echo, noise at -70 dBFS')
+        d, meta = fake_render(root, 'dly_hiss', 'delay', hissing(delay_system(320, 0.5), 8, -70))
+        m, _ = A.analyze_delay(d, meta)
+        check('first_ms', m['first_ms'], 316, 326)
+        check('spacing_ms', m['spacing_ms'], 316, 324)
+        check('fb_db_per_repeat', m['fb_db_per_repeat'], -7.0, -5.0)
+        check('level steps measured (harmonics, compression)', len(m['level_steps']), 3, 3)
+
         try:
             import pedalboard  # noqa: F401
             print("pedalboard's Delay: 250 ms, feedback 0.5 (-6.02 dB), through render.py")
@@ -170,7 +190,7 @@ def main():
             pp = os.path.join(root, 'plan.json')
             json.dump(plan, open(pp, 'w'))
             out = os.path.join(root, 'pb')
-            os.system(f'"{sys.executable}" -I "{os.path.join(HERE, "render.py")}" render --plan "{pp}" --out "{out}"')
+            subprocess.run([sys.executable, '-I', os.path.join(HERE, 'render.py'), 'render', '--plan', pp, '--out', out], check=True)
             meta = json.load(open(os.path.join(out, 'pbd', 'meta.json')))
             m, _ = A.analyze_delay(os.path.join(out, 'pbd'), meta)
             check('first_ms', m['first_ms'], 249.9, 250.1)
