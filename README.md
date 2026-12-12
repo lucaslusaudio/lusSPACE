@@ -5,7 +5,7 @@ código, no esquema do lusRACK:
 
 | Plugin | O que é | Estado |
 |---|---|---|
-| **lusVERB** | reverb | conceito |
+| **lusVERB** | reverb | 0.1.1: interface pronta, som ainda passa limpo |
 | **lusECHO** | delay com textura | conceito |
 | **lusSPACE** | os dois juntos, com roteamento delay → reverb, em série ou em paralelo | conceito |
 
@@ -16,13 +16,16 @@ código, no esquema do lusRACK:
 - **Ordem:** lusVERB com um tipo só até ficar perfeito → os outros tipos → lusECHO → lusSPACE.
 - **Plugin criativo = direto e intuitivo.** Poucos controles, com uma macro que move várias coisas
   de uma vez (no espírito do Character do lusLAYERS; ideia em discussão: **Distance**, perto → longe,
-  movendo pré-delay, relação primeiras reflexões/cauda, brilho e densidade).
+  movendo relação primeiras reflexões/cauda, brilho e densidade). Ela não mexe no pré-delay.
 - **Controles:**
   - Sem decaimento separado por banda. No lugar: um **Tone** (a cauda escurece/clareia ao cair).
   - Ficam: **De-ess** na entrada do reverb (reaproveitar o lusDS) e **Ducking**.
   - **Grave mono na cauda**: entra desligado; o Lucas testa e decide.
-  - Em discussão: pré-delay sincronizado, HP/LP no retorno, Width, Freeze.
-- **Reverb:** tipos Room, Chamber, Plate, Hall (Spring talvez depois).
+  - **Pré-delay** separado da Distance, com Sync que se desliga (nasce desligado).
+  - **HP/LP, Width e Motion** (modulação) no Advanced. Freeze fora da primeira versão.
+  - **Sem compressão nem distorção** dentro do reverb.
+- **Reverb:** tipos Room, Chamber, Plate, Hall (Spring talvez depois). O Room precisa cobrir um
+  ambiente bem curto (abaixo de 0,9 s); referência: **ValhallaRoom**, Dark Room e Chamber.
 - **Delay:** Digital (limpo), Tape (usando o núcleo do Tape do lusSAT na realimentação, com wow e
   flutter) e Analógico (BBD); ping-pong e difusão (o eco vai virando reverb). O Lucas prefere
   delay com textura.
@@ -44,6 +47,14 @@ código, no esquema do lusRACK:
   HP, LP, Motion, Width, Low Mono e Mono Check. Sem Freeze, sem compressão, sem distorção. O Room vai
   até 0,2 s.
 - Especificação completa, fotos e código do mockup: `docs/ui/lusVERB/` (`SPEC_UI.md`).
+
+- Presets não mexem em Mix, Out, Bypass nem Mono Check (dependem da sessão). Os de fábrica são
+  provisórios e só aparecem os de tipos com motor. Os do usuário ficam em Documentos/Lucas Lus
+  Audio/lusVERB. Bypass e Mono Check são comuns ao A e ao B.
+
+- **Botão de tamanho** (pedido do Lucas, 0.1.1), ao lado do canto de redimensionar: Custom Size (o
+  último tamanho arrastado), Mini 70%, Small 85%, Medium 100%, Large 130% e Very Large 160%. Sem o
+  submenu "Scaling" do print de referência: aqui a interface inteira já escala junto.
 
 ## Referências do Lucas
 
@@ -76,11 +87,13 @@ Conferido com respostas conhecidas (`refkit/selftest.py`, ALL PASSED em 10/12).
 
 ## Próximos passos
 
-1. ~~Medir as referências~~ (feito em 11/12: `refs/results/`).
-2. Claude Code no Windows: criar o projeto JUCE do lusVERB e a interface completa seguindo
-   `docs/ui/lusVERB/SPEC_UI.md`, com os parâmetros reais. Até o motor do Chamber ficar pronto, o som
-   passa limpo e a área visual é alimentada por um motor provisório (o modelo do mockup).
-3. Conversa: motor do Chamber, com renders às cegas comparados com as referências.
+1. ~~Medir as referências~~ (feito em 11/12: matriz + 37 presets LUS, em `refs/results/`).
+2. ~~Mockup da interface do lusVERB~~ (aprovado em 12/12: `docs/ui/lusVERB/SPEC_UI.md`).
+3. ~~Projeto JUCE e interface do lusVERB~~ (12/12, 0.1.1 instalada no Reaper do Lucas). O som passa limpo e a
+   área visual usa o modelo do mockup, movido pelo nível real da entrada. Fotos: `docs/ui/lusVERB/plugin/`.
+4. **Agora:** motor do Chamber. Especificação em `docs/lusVERB-SPEC.md` (alvos na seção 3, encaixe no
+   plugin na seção 9). Protótipo na conversa do app; renders às cegas contra as referências no Windows,
+   porque os áudios delas ficam fora do git. O alcance da Distance fecha ouvindo.
 
 ## Lista de próximas mudanças
 

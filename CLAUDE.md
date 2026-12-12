@@ -37,7 +37,15 @@
 - Plugin que não abrir no pedalboard: suíte no Reaper (`import-suite`).
 - Delay sempre em ms (sem andamento fora da DAW); Mix 100%.
 
-## Projeto (quando o código começar)
+## Projeto
+- `Source/` (plugin), `Source/ui` (interface), `Source/dsp` (motor), `Source/Params.h` (faixas e textos),
+  `tests/plugin_test.cpp` (precisa terminar em `ALL PASSED`), `tools/snapshot.cpp` (foto da interface).
+- Compilar **fora** de `C:\Users\User\Desktop\lus` (o Reaper lê essa pasta inteira, inclusive builds):
+  `cmake -S . -B <pasta> -A x64 -DLUS_BUILD_TOOLS=ON` e `cmake --build <pasta> --config Release`. O cmake
+  está dentro do Visual Studio Build Tools 2022. Para não baixar o JUCE de novo:
+  `-DFETCHCONTENT_SOURCE_DIR_JUCE=<lusRACK>/build/_deps/juce-src`.
+- Instalar (só com o OK dele, Reaper fechado, pede administrador): `C:\Program Files\Steinberg\Lus Audio`.
+  O Reaper que ele usa é o portátil `C:\Users\User\Desktop\CUSTOM REAPER`, que já lê essa pasta.
 - JUCE 8 + CMake, C++20, VST3 (Windows x64), como os outros plugins da linha.
 - Trocas de parâmetro sem estalo, latência fixa, render igual com qualquer buffer.
 - Visual: base do lusLAYERS (`lusLAYERS/Source/ui/Theme.h`), barra de ajuda com no máximo 2 linhas.

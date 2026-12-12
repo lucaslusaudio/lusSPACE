@@ -49,12 +49,17 @@ como no lusLAYERS.
 | Tone | +302 | +140 | 262 | 56 | pílula, preenchimento a partir do centro, marca no centro |
 | Pre-delay | +574 | +140 | 286 | 56 | pílula com o botão SYNC à direita |
 | "⋯" | +870 | +140 | 56 | 56 | anel âmbar quando o Advanced está aberto |
-| Barra de ajuda | 40 | 482 | 920 | 32 | centralizada, 12 px #858585, no máximo 2 linhas |
+| Botão de tamanho | 950 | 485 | 26 | 26 | duas setas na diagonal; abre Custom Size, Mini (700), Small (850), Medium (1000), Large (1300), Very Large (1600); os que não cabem na tela ficam apagados |
+| Barra de ajuda | 62 | 482 | 876 | 32 | centralizada, 12 px #858585, no máximo 2 linhas |
 
 (+x/+y = dentro do cartão dos controles.)
 
 O Type foi para o topo do cartão porque os quatro controles não cabiam na linha de baixo. Ficou assim
 no mockup aprovado.
+
+Ajustes feitos no plugin (12/12): a pílula do Pre-delay tem o trilho 6 px mais curto, o valor em +169 e
+o SYNC a 8 px da borda, para "200 ms" não encostar no botão; com o Advanced aberto, a área visual some
+(sobrava um pedaço do "TAIL" na borda direita). Fotos do plugin em `plugin/`.
 
 ## Parâmetros
 
