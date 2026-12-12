@@ -41,4 +41,6 @@
 - JUCE 8 + CMake, C++20, VST3 (Windows x64), como os outros plugins da linha.
 - Trocas de parâmetro sem estalo, latência fixa, render igual com qualquer buffer.
 - Visual: base do lusLAYERS (`lusLAYERS/Source/ui/Theme.h`), barra de ajuda com no máximo 2 linhas.
+- Interface do lusVERB: `docs/ui/lusVERB/SPEC_UI.md` (layout, parâmetros, área visual, textos) e o
+  código do mockup em `docs/ui/lusVERB/mockup/`. Antes de mudar algo do layout aprovado, conversar.
 - Commits terminam com as linhas de atribuição pedidas pelo ambiente.

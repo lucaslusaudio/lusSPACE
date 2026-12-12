@@ -34,6 +34,17 @@ código, no esquema do lusRACK:
     ecos numa linha do tempo.
   - Cores e fontes de referência: `lusLAYERS/Source/ui/Theme.h`.
 
+## Interface do lusVERB (12/12/2026)
+
+- Direção escolhida: **B · Linha do tempo** (voz, vão do pre-delay, primeiras reflexões e cauda caindo,
+  com régua em duas zonas, que funciona de 0,2 a 10 s). Arrastar no desenho: fim da cauda = Decay,
+  borda do vão = Pre-delay, vertical = Distance.
+- Rótulos em maiúsculas espaçadas, como no lusLAYERS.
+- Distance e Pre-delay são independentes; Pre-delay tem Sync (1/64 a 1/8). Advanced: De-ess, Ducking,
+  HP, LP, Motion, Width, Low Mono e Mono Check. Sem Freeze, sem compressão, sem distorção. O Room vai
+  até 0,2 s.
+- Especificação completa, fotos e código do mockup: `docs/ui/lusVERB/` (`SPEC_UI.md`).
+
 ## Referências do Lucas
 
 - **Reverb:** Valhalla **VintageVerb** (principal: versátil, som moderno; a interface é que ele acha
@@ -65,10 +76,11 @@ Conferido com respostas conhecidas (`refkit/selftest.py`, ALL PASSED em 10/12).
 
 ## Próximos passos
 
-1. Claude Code no Windows: instalar o kit, rodar o selftest, capturar os presets do Lucas e
-   renderizar a matriz sugerida (`refkit/README.md`). Enviar `refs/results/` para o git.
-2. Conversa: ler as medições, escolher o primeiro tipo (Plate ou Room) e escrever a especificação do
-   lusVERB.
+1. ~~Medir as referências~~ (feito em 11/12: `refs/results/`).
+2. Claude Code no Windows: criar o projeto JUCE do lusVERB e a interface completa seguindo
+   `docs/ui/lusVERB/SPEC_UI.md`, com os parâmetros reais. Até o motor do Chamber ficar pronto, o som
+   passa limpo e a área visual é alimentada por um motor provisório (o modelo do mockup).
+3. Conversa: motor do Chamber, com renders às cegas comparados com as referências.
 
 ## Lista de próximas mudanças
 

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lusVERB — B · Linha do tempo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0E0E0E}
+a{color:#A8A8A8}a:hover{color:#F2F2F2}
+@font-face{font-family:Satoshi;font-weight:300;font-style:normal;src:url(/_blob/a6f2f9ee0d976933d7d5eef96fc2ffdb) format('opentype')}
+@font-face{font-family:Satoshi;font-weight:400;font-style:normal;src:url(/_blob/5204a381025a56d6e5d89f15b13c5e09) format('opentype')}
+@font-face{font-family:Satoshi;font-weight:500;font-style:normal;src:url(/_blob/76ae84c2033554a746f7c6df1f60d84c) format('opentype')}
+@font-face{font-family:Satoshi;font-weight:700;font-style:normal;src:url(/_blob/cb08389393506de5742fb891f0c9701a) format('opentype')}
+</style>
+</helmet>
+<div onMouseLeave="{{hOff}}" style="position: relative; width: 1000px; height: 520px; overflow: hidden; font-family: Satoshi, system-ui, sans-serif; color: #DCDCDC; background: radial-gradient(ellipse 78% 72% at 50% 42%, #1B1B1B 0%, #131313 55%, #0E0E0E 100%)">
+  <svg aria-hidden="true" width="1000" height="520" style="position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0.07"><filter id="grain1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="1000" height="520" filter="url(#grain1)"></rect></svg>
+
+  <div style="position: absolute; left: 26px; top: 20px; height: 32px; display: flex; align-items: baseline; font-size: 24px; letter-spacing: -0.01em"><span style="font-weight: 300; color: #DCDCDC">lus</span><span style="font-weight: 700; color: #F2B53B">VERB</span></div>
+
+  <div onMouseEnter="{{h.presets}}" style="position: absolute; left: 214px; top: 18px; width: 270px; height: 44px; box-sizing: border-box; border-radius: 22px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; justify-content: space-between; padding: 0 6px">
+    <button onClick="{{prevPreset}}" aria-label="Previous preset" style="width: 32px; height: 32px; border: 0; background: none; color: #858585; font-size: 16px; cursor: pointer; font-family: inherit">‹</button>
+    <span style="font-size: 13px; color: #DCDCDC; font-weight: 500">{{presetName}} <span style="color: #F2B53B">{{presetDot}}</span></span>
+    <button onClick="{{nextPreset}}" aria-label="Next preset" style="width: 32px; height: 32px; border: 0; background: none; color: #858585; font-size: 16px; cursor: pointer; font-family: inherit">›</button>
+  </div>
+
+  <div onMouseEnter="{{h.mix}}" style="position: absolute; left: 552px; top: 18px; width: 122px; height: 44px; box-sizing: border-box; border-radius: 22px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">
+    <span style="font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">MIX</span><span style="font-size: 13px; color: #DCDCDC">{{mixTxt}}</span>
+  </div>
+  <div onMouseEnter="{{h.out}}" style="position: absolute; left: 684px; top: 18px; width: 134px; height: 44px; box-sizing: border-box; border-radius: 22px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">
+    <span style="font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">OUT</span><span style="font-size: 13px; color: #DCDCDC">{{outTxt}}</span>
+  </div>
+  <div onMouseEnter="{{h.ab}}" style="position: absolute; left: 828px; top: 18px; width: 92px; height: 44px; box-sizing: border-box; border-radius: 22px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; justify-content: space-between; padding: 0 3px">
+    <button onClick="{{pickA}}" style="{{aStyle}}">A</button><button onClick="{{pickB}}" style="{{bStyle}}">B</button>
+  </div>
+  <button onClick="{{toggleBypass}}" onMouseEnter="{{h.bypass}}" aria-label="Bypass" style="position: absolute; left: 930px; top: 18px; width: 44px; height: 44px; border-radius: 22px; background: {{bypassBg}}; border: 1px solid {{bypassRing}}; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2.5 V8.5 M5.2 4.6 A6 6 0 1 0 12.8 4.6" fill="none" stroke="{{bypassIcon}}" stroke-width="1.6" stroke-linecap="round"></path></svg>
+  </button>
+
+  <div onMouseEnter="{{vEnter}}" onMouseLeave="{{vLeave}}" style="position: absolute; left: 0; top: 68px; width: 1000px; height: 178px">
+    <canvas ref="{{setCanvas}}" width="2000" height="356" onPointerDown="{{vDown}}" onPointerMove="{{vMove}}" onPointerUp="{{vUp}}" role="img" aria-label="Live display of the reverb" style="width: 1000px; height: 178px; display: block; cursor: {{visualCursor}}; touch-action: none"></canvas>
+  </div>
+
+  <sc-if value="{{adv}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 22px; top: 64px; width: 956px; height: 186px; box-sizing: border-box; border-radius: 18px; background: #1C1C1C; border: 1px solid #2A2A2A; box-shadow: 0 10px 30px rgba(0,0,0,0.5)">
+      <span style="position: absolute; left: 26px; top: 20px; font-size: 11px; letter-spacing: 0.22em; color: #F2B53B; font-weight: 700">ADVANCED</span>
+      <span style="position: absolute; right: 26px; top: 20px; font-size: 11px; color: #858585">reverb only · the dry voice is never touched</span>
+      <div style="position: absolute; left: 26px; top: 50px; width: 904px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px">
+        <div onMouseEnter="{{a.deess.hover}}" style="position: relative; height: 32px">
+          <span style="position: absolute; left: 0; top: 0; line-height: 32px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">DE-ESS</span>
+          <div style="position: absolute; left: 96px; right: 78px; top: 15px; height: 3px; border-radius: 2px; background: #303030">
+            <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{a.deess.pct}}%"></div>
+            <div style="position: absolute; top: -6px; left: {{a.deess.pct}}%; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+            <input type="range" min="0" max="1000" step="1" value="{{a.deess.x}}" onInput="{{a.deess.set}}" onChange="{{a.deess.set}}" onDoubleClick="{{a.deess.dbl}}" aria-label="De-ess" style="position: absolute; left: -8px; top: -12px; width: calc(100% + 16px); height: 28px; margin: 0; opacity: 0; cursor: pointer">
+          </div>
+          <span style="position: absolute; right: 0; top: 0; line-height: 32px; font-size: 12.5px; color: #DCDCDC">{{a.deess.txt}}</span>
+        </div>
+        <div onMouseEnter="{{a.hp.hover}}" style="position: relative; height: 32px">
+          <span style="position: absolute; left: 0; top: 0; line-height: 32px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">HP</span>
+          <div style="position: absolute; left: 96px; right: 78px; top: 15px; height: 3px; border-radius: 2px; background: #303030">
+            <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{a.hp.pct}}%"></div>
+            <div style="position: absolute; top: -6px; left: {{a.hp.pct}}%; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+            <input type="range" min="0" max="1000" step="1" value="{{a.hp.x}}" onInput="{{a.hp.set}}" onChange="{{a.hp.set}}" onDoubleClick="{{a.hp.dbl}}" aria-label="High-pass" style="position: absolute; left: -8px; top: -12px; width: calc(100% + 16px); height: 28px; margin: 0; opacity: 0; cursor: pointer">
+          </div>
+          <span style="position: absolute; right: 0; top: 0; line-height: 32px; font-size: 12.5px; color: #DCDCDC">{{a.hp.txt}}</span>
+        </div>
+        <div onMouseEnter="{{a.motion.hover}}" style="position: relative; height: 32px">
+          <span style="position: absolute; left: 0; top: 0; line-height: 32px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">MOTION</span>
+          <div style="position: absolute; left: 96px; right: 78px; top: 15px; height: 3px; border-radius: 2px; background: #303030">
+            <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{a.motion.pct}}%"></div>
+            <div style="position: absolute; top: -6px; left: {{a.motion.pct}}%; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+            <input type="range" min="0" max="1000" step="1" value="{{a.motion.x}}" onInput="{{a.motion.set}}" onChange="{{a.motion.set}}" onDoubleClick="{{a.motion.dbl}}" aria-label="Motion" style="position: absolute; left: -8px; top: -12px; width: calc(100% + 16px); height: 28px; margin: 0; opacity: 0; cursor: pointer">
+          </div>
+          <span style="position: absolute; right: 0; top: 0; line-height: 32px; font-size: 12.5px; color: #DCDCDC">{{a.motion.txt}}</span>
+        </div>
+        <div onMouseEnter="{{a.duck.hover}}" style="position: relative; height: 32px">
+          <span style="position: absolute; left: 0; top: 0; line-height: 32px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">DUCKING</span>
+          <div style="position: absolute; left: 96px; right: 78px; top: 15px; height: 3px; border-radius: 2px; background: #303030">
+            <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{a.duck.pct}}%"></div>
+            <div style="position: absolute; top: -6px; left: {{a.duck.pct}}%; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+            <input type="range" min="0" max="1000" step="1" value="{{a.duck.x}}" onInput="{{a.duck.set}}" onChange="{{a.duck.set}}" onDoubleClick="{{a.duck.dbl}}" aria-label="Ducking" style="position: absolute; left: -8px; top: -12px; width: calc(100% + 16px); height: 28px; margin: 0; opacity: 0; cursor: pointer">
+          </div>
+          <span style="position: absolute; right: 0; top: 0; line-height: 32px; font-size: 12.5px; color: #DCDCDC">{{a.duck.txt}}</span>
+        </div>
+        <div onMouseEnter="{{a.lp.hover}}" style="position: relative; height: 32px">
+          <span style="position: absolute; left: 0; top: 0; line-height: 32px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">LP</span>
+          <div style="position: absolute; left: 96px; right: 78px; top: 15px; height: 3px; border-radius: 2px; background: #303030">
+            <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{a.lp.pct}}%"></div>
+            <div style="position: absolute; top: -6px; left: {{a.lp.pct}}%; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+            <input type="range" min="0" max="1000" step="1" value="{{a.lp.x}}" onInput="{{a.lp.set}}" onChange="{{a.lp.set}}" onDoubleClick="{{a.lp.dbl}}" aria-label="Low-pass" style="position: absolute; left: -8px; top: -12px; width: calc(100% + 16px); height: 28px; margin: 0; opacity: 0; cursor: pointer">
+          </div>
+          <span style="position: absolute; right: 0; top: 0; line-height: 32px; font-size: 12.5px; color: #DCDCDC">{{a.lp.txt}}</span>
+        </div>
+        <div onMouseEnter="{{a.width.hover}}" style="position: relative; height: 32px">
+          <span style="position: absolute; left: 0; top: 0; line-height: 32px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">WIDTH</span>
+          <div style="position: absolute; left: 96px; right: 78px; top: 15px; height: 3px; border-radius: 2px; background: #303030">
+            <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{a.width.pct}}%"></div>
+            <div style="position: absolute; top: -6px; left: {{a.width.pct}}%; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+            <input type="range" min="0" max="1000" step="1" value="{{a.width.x}}" onInput="{{a.width.set}}" onChange="{{a.width.set}}" onDoubleClick="{{a.width.dbl}}" aria-label="Width" style="position: absolute; left: -8px; top: -12px; width: calc(100% + 16px); height: 28px; margin: 0; opacity: 0; cursor: pointer">
+          </div>
+          <span style="position: absolute; right: 0; top: 0; line-height: 32px; font-size: 12.5px; color: #DCDCDC">{{a.width.txt}}</span>
+        </div>
+      </div>
+      <div style="position: absolute; left: 26px; top: 132px; width: 904px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px">
+        <div onMouseEnter="{{h.lowMono}}"><button onClick="{{toggleLowMono}}" style="{{lowMonoStyle}}">LOW MONO</button></div>
+        <div onMouseEnter="{{h.monoCheck}}"><button onClick="{{toggleMono}}" style="{{monoStyle}}">MONO CHECK</button></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; left: 22px; top: 255px; width: 956px; height: 216px; box-sizing: border-box; border-radius: 18px; background: #171717; border: 1px solid #2A2A2A">
+    <span onMouseEnter="{{h.distance}}" style="position: absolute; left: 30px; top: 26px; font-size: 12px; letter-spacing: 0.24em; color: #DCDCDC; font-weight: 500">DISTANCE</span>
+    <div onMouseEnter="{{h.type}}" style="position: absolute; left: 430px; top: 16px; height: 36px; box-sizing: border-box; border-radius: 18px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; gap: 2px; padding: 0 4px 0 16px">
+      <span style="font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500; margin-right: 8px">TYPE</span>
+      <sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="{{t.style}}">{{t.name}}</button></sc-for>
+    </div>
+    <span onMouseEnter="{{h.distance}}" style="position: absolute; right: 30px; top: 12px; font-size: 34px; font-weight: 300; color: #F2F2F2; line-height: 40px">{{distTxt}}</span>
+    <div onMouseEnter="{{h.distance}}" style="position: absolute; left: 30px; right: 30px; top: 60px; height: 58px">
+      <div style="position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F2B53B 0%, #B39A5E 32%, #6E7C8E 58%, #2D5A94 82%, #193863 100%)"></div>
+      <svg aria-hidden="true" width="896" height="10" viewBox="0 0 896 10" style="position: absolute; left: 0; top: 28px"><path d="M0.5 0 V8 M90 0 V5 M179 0 V5 M269 0 V5 M358 0 V5 M448 0 V8 M538 0 V5 M627 0 V5 M717 0 V5 M806 0 V5 M895.5 0 V8" stroke="#303030" stroke-width="1"></path></svg>
+      <div style="position: absolute; top: 4px; left: {{distPct}}%; width: 28px; height: 28px; margin-left: -14px; border-radius: 14px; background: #F2F2F2; box-shadow: 0 0 0 9px rgba(255,255,255,0.06), 0 2px 6px rgba(0,0,0,0.5)"></div>
+      <span style="position: absolute; left: 0; top: 42px; font-size: 11px; letter-spacing: 0.16em; color: #858585">NEAR</span>
+      <span style="position: absolute; right: 0; top: 42px; font-size: 11px; letter-spacing: 0.16em; color: #858585">FAR</span>
+      <input type="range" min="0" max="1000" step="10" value="{{distX}}" onInput="{{onDist}}" onChange="{{onDist}}" onDoubleClick="{{dblDist}}" aria-label="Distance" style="position: absolute; left: -14px; top: 0; width: calc(100% + 28px); height: 38px; margin: 0; opacity: 0; cursor: pointer">
+    </div>
+
+    <div onMouseEnter="{{h.decay}}" style="position: absolute; left: 30px; top: 140px; width: 262px; height: 56px; box-sizing: border-box; border-radius: 28px; background: #1A1A1A; border: 1px solid #2A2A2A">
+      <span style="position: absolute; left: 24px; top: 0; line-height: 54px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">DECAY</span>
+      <div style="position: absolute; left: 92px; right: 88px; top: 26px; height: 3px; border-radius: 2px; background: #303030">
+        <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{decPct}}%"></div>
+        <div style="position: absolute; top: -7px; left: {{decPct}}%; width: 16px; height: 16px; margin-left: -8px; border-radius: 8px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+        <input type="range" min="0" max="1000" step="1" value="{{decX}}" onInput="{{onDec}}" onChange="{{onDec}}" onDoubleClick="{{dblDec}}" aria-label="Decay" style="position: absolute; left: -10px; top: -14px; width: calc(100% + 20px); height: 32px; margin: 0; opacity: 0; cursor: pointer">
+      </div>
+      <span style="position: absolute; right: 22px; top: 0; line-height: 54px; font-size: 13px; color: #DCDCDC">{{decTxt}}</span>
+    </div>
+
+    <div onMouseEnter="{{h.tone}}" style="position: absolute; left: 302px; top: 140px; width: 262px; height: 56px; box-sizing: border-box; border-radius: 28px; background: #1A1A1A; border: 1px solid #2A2A2A">
+      <span style="position: absolute; left: 24px; top: 0; line-height: 54px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">TONE</span>
+      <div style="position: absolute; left: 84px; right: 96px; top: 26px; height: 3px; border-radius: 2px; background: #303030">
+        <div style="position: absolute; left: 50%; top: -4px; width: 1px; height: 11px; background: #4A4A4A"></div>
+        <div style="position: absolute; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; left: {{toneL}}%; width: {{toneW}}%"></div>
+        <div style="position: absolute; top: -7px; left: {{tonePct}}%; width: 16px; height: 16px; margin-left: -8px; border-radius: 8px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+        <input type="range" min="0" max="1000" step="5" value="{{toneX}}" onInput="{{onTone}}" onChange="{{onTone}}" onDoubleClick="{{dblTone}}" aria-label="Tone" style="position: absolute; left: -10px; top: -14px; width: calc(100% + 20px); height: 32px; margin: 0; opacity: 0; cursor: pointer">
+      </div>
+      <span style="position: absolute; right: 22px; top: 0; line-height: 54px; font-size: 13px; color: #DCDCDC">{{toneTxt}}</span>
+    </div>
+
+    <div onMouseEnter="{{h.pre}}" style="position: absolute; left: 574px; top: 140px; width: 286px; height: 56px; box-sizing: border-box; border-radius: 28px; background: #1A1A1A; border: 1px solid #2A2A2A">
+      <span style="position: absolute; left: 24px; top: 0; line-height: 54px; font-size: 11px; letter-spacing: 0.16em; color: #858585; font-weight: 500">PRE-DELAY</span>
+      <div style="position: absolute; left: 112px; right: 124px; top: 26px; height: 3px; border-radius: 2px; background: #303030">
+        <div style="position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; background: #F2B53B; width: {{prePct}}%"></div>
+        <div style="position: absolute; top: -7px; left: {{prePct}}%; width: 16px; height: 16px; margin-left: -8px; border-radius: 8px; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0,0,0,0.5)"></div>
+        <input type="range" min="0" max="1000" step="1" value="{{preX}}" onInput="{{onPre}}" onChange="{{onPre}}" onDoubleClick="{{dblPre}}" aria-label="Pre-delay" style="position: absolute; left: -10px; top: -14px; width: calc(100% + 20px); height: 32px; margin: 0; opacity: 0; cursor: pointer">
+      </div>
+      <span style="position: absolute; left: 174px; top: 0; line-height: 54px; font-size: 13px; color: #DCDCDC">{{preTxt}}</span>
+      <button onClick="{{toggleSync}}" onMouseEnter="{{h.sync}}" style="position: absolute; right: 10px; top: 13px; height: 28px; padding: 0 11px; border-radius: 14px; background: {{syncBg}}; border: 1px solid {{syncRing}}; color: {{syncColor}}; font-family: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; cursor: pointer">SYNC</button>
+    </div>
+
+    <button onClick="{{toggleAdv}}" onMouseEnter="{{h.more}}" aria-label="Advanced" style="position: absolute; left: 870px; top: 140px; width: 56px; height: 56px; border-radius: 28px; background: #1A1A1A; border: 1px solid {{moreRing}}; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg aria-hidden="true" width="22" height="6" viewBox="0 0 22 6"><circle cx="3" cy="3" r="2.4" fill="#F2F2F2"></circle><circle cx="11" cy="3" r="2.4" fill="#F2F2F2"></circle><circle cx="19" cy="3" r="2.4" fill="#F2F2F2"></circle></svg>
+    </button>
+  </div>
+
+  <div style="position: absolute; left: 40px; top: 482px; width: 920px; height: 32px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 15px; color: #858585">{{helpTxt}}</div>
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="position: absolute; right: 4px; bottom: 4px"><path d="M13 3 L3 13 M13 7 L7 13 M13 11 L11 13" stroke="#4A4A4A" stroke-width="1.2" stroke-linecap="round"></path></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preset": {"editor": "enum", "options": ["Default", "Vocal Chamber", "Tight Room", "Drum Room", "Dark Plate", "Ducked Vocal Hall"], "default": "Default"}, "advanced": {"editor": "boolean", "default": false}, "$preview": {"width": 1000, "height": 520}}'>
+// lusVERB mockup — shared logic (parameters, simulated voice, reverb model, chrome handlers).
+// Direction-specific drawing is appended after this file: function drawVisual(g, W, H, p, m, s, ui).
+const TYPES = ['Room', 'Chamber', 'Plate', 'Hall'];
+const NOTES = [{ n: '1/64', q: 0.0625 }, { n: '1/32', q: 0.125 }, { n: '1/16', q: 0.25 }, { n: '1/8', q: 0.5 }];
+const BPM = 120;
+const TSPEC = {
+  Room:    { erN: 9,  erSpan: 28, build: 5,  seed: 11, room: [300, 112], tunnel: [640, 150], depth: 0.75 },
+  Chamber: { erN: 12, erSpan: 52, build: 14, seed: 23, room: [430, 128], tunnel: [820, 160], depth: 1.0 },
+  Plate:   { erN: 0,  erSpan: 0,  build: 2,  seed: 37, room: [560, 88],  tunnel: [900, 120], depth: 0.9 },
+  Hall:    { erN: 14, erSpan: 88, build: 38, seed: 41, room: [680, 138], tunnel: [940, 166], depth: 1.35 }
+};
+const DEF = { type: 'Chamber', dist: 35, decay: 1.5, tone: 0, pre: 10, sync: false, note: 2, mix: 100, out: 0,
+  deess: 0, duck: 0, hp: 0, lp: 0, motion: 0, width: 100, lowMono: false, monoCheck: false };
+// Demo presets (names are placeholders) so the short Room tails can be seen at once.
+const PRESETS = [
+  { name: 'Default' },
+  { name: 'Vocal Chamber', type: 'Chamber', dist: 42, decay: 1.25, tone: -35, pre: 20 },
+  { name: 'Tight Room', type: 'Room', dist: 22, decay: 0.32, tone: -20, pre: 0 },
+  { name: 'Drum Room', type: 'Room', dist: 58, decay: 0.75, tone: -10, pre: 4, duck: 0 },
+  { name: 'Dark Plate', type: 'Plate', dist: 45, decay: 2.1, tone: -55, pre: 30 },
+  { name: 'Ducked Vocal Hall', type: 'Hall', dist: 70, decay: 2.9, tone: -30, pre: 0, sync: true, note: 2, duck: 45, deess: 6 }
+];
+const HELP = {
+  idle: 'Hover a control to see what it does · Drag to adjust · Double-click = default · Drag the corner to resize',
+  presets: 'Presets — arrows step through them; click the name for the list. Your own presets live in Documents/Lucas Lus Audio/lusVERB.',
+  mix: 'Mix — dry/wet balance. On an aux send keep it at 100% (reverb only); lower it only when lusVERB sits on the track.',
+  out: 'Out — output level of the plugin, ±12 dB.',
+  ab: 'A/B — two complete settings to compare; click the other letter to switch.',
+  bypass: 'Bypass — lit = lusVERB is on. Off = the signal passes untouched.',
+  distance: 'Distance — moves the voice from near to far: fewer early reflections, more tail, a darker and denser space. Pre-delay stays as you set it.',
+  type: 'Type — the kind of space: Room (small, short, down to 0.2 s), Chamber (dense and smooth), Plate (instant, no early echoes), Hall (large, slow bloom).',
+  decay: 'Decay — how long the tail lasts (time to fall 60 dB), 0.2 to 10 s.',
+  tone: 'Tone — how the tail colours while it falls: Dark lets the highs die first, Bright keeps them to the end.',
+  pre: 'Pre-delay — the gap between the voice and the reverb, 0 to 200 ms. With Sync on, in notes of the song tempo (1/64 to 1/8).',
+  sync: 'Sync — pre-delay in notes of the song tempo instead of milliseconds.',
+  more: 'Advanced — De-ess, Ducking, HP/LP, Motion, Width, Low Mono and Mono Check.',
+  deess: 'De-ess — holds the "s" sounds back before they enter the reverb, up to 12 dB. The dry voice is never touched.',
+  duck: 'Ducking — the reverb steps back while the voice sings and comes back in the gaps.',
+  hp: 'HP — cuts the lows of the reverb (Off to 500 Hz). The dry voice is never touched.',
+  lp: 'LP — cuts the highs of the reverb (Off to 2 kHz). The dry voice is never touched.',
+  motion: 'Motion — slow movement in the tail (modulation). 0 = still, like most of your presets.',
+  width: 'Width — stereo opening of the reverb: 0% = mono, 100% = natural, up to 150%.',
+  lowMono: 'Low Mono — keeps the lows of the tail in mono (below 150 Hz). Off by default.',
+  monoCheck: 'Mono Check — listens to the reverb folded to mono, to check it. Not saved with the session.'
+};
+
+// ---------------------------------------------------------------- helpers
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const mixc = (c1, c2, t) => [lerp(c1[0], c2[0], t), lerp(c1[1], c2[1], t), lerp(c1[2], c2[2], t)];
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${clamp(a, 0, 1).toFixed(3)})`;
+const AMBER = [242, 181, 59], BLUE = [45, 90, 148], DEEP = [25, 56, 99], NIGHT = [22, 34, 58], CREAM = [244, 228, 196], WHITE = [242, 242, 242];
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const decayFromX = (x) => 0.2 * Math.pow(50, x / 1000);
+const xFromDecay = (s) => 1000 * Math.log(s / 0.2) / Math.log(50);
+const hpFromX = (x) => x < 20 ? 0 : 20 * Math.pow(25, (x - 20) / 980);
+const xFromHp = (h) => h <= 0 ? 0 : 20 + 980 * Math.log(h / 20) / Math.log(25);
+const lpFromX = (x) => x >= 985 ? 0 : 2000 * Math.pow(10, x / 985);
+const xFromLp = (h) => h <= 0 ? 1000 : 985 * Math.log10(h / 2000);
+const fmtDecay = (s) => s < 1 ? `${Math.round(s * 1000)} ms` : s < 10 ? `${s.toFixed(2)} s` : `${s.toFixed(1)} s`;
+const fmtTone = (v) => v === 0 ? '0' : v < 0 ? `Dark ${-v}` : `Bright ${v}`;
+const fmtHz = (h) => h <= 0 ? 'Off' : h >= 1000 ? `${(h / 1000).toFixed(h >= 10000 ? 0 : 1)} kHz` : `${Math.round(h)} Hz`;
+const fmtT = (t) => t < 1 ? `${Math.round(t * 1000)} ms` : `${+t.toFixed(1)} s`;
+const preMsOf = (p) => p.sync ? NOTES[p.note].q * 60000 / BPM : p.pre;
+const fmtPre = (p) => p.sync ? NOTES[p.note].n : `${Math.round(p.pre)} ms`;
+
+// ---------------------------------------------------------------- reverb model (what the display shows)
+function model(p) {
+  const T = TSPEC[p.type], d = p.dist / 100, tone = p.tone / 100;
+  const preMs = preMsOf(p);
+  const hiMul = Math.max(0.22, 0.66 + 0.34 * tone) * (1 - 0.2 * d);
+  const lowMul = 1.12 + 0.08 * d;
+  const rt = { low: p.decay * lowMul, mid: p.decay, high: p.decay * hiMul };
+  const erDb = -3 - 11 * d;     // early reflections vs the voice
+  const tailDb = -16 + 11 * d;  // where the tail starts vs the voice
+  const lowCut = p.hp > 0 ? -16 * Math.log(p.hp / 20) / Math.log(25) - 2 : 0;
+  const highCut = p.lp > 0 ? -16 * (1 - Math.log10(p.lp / 2000)) - 2 : 0;
+  const r = rng(T.seed), ers = [];
+  const span = T.erSpan * (1 - 0.35 * d);
+  const w = Math.min(1.5, p.width / 100);
+  for (let i = 0; i < T.erN; i++) {
+    const f = Math.pow(clamp((i + 0.5 + 0.7 * (r() - 0.5)) / T.erN, 0.02, 1), 1.25);
+    ers.push({ t: 1.5 + span * f, db: erDb - 15 * f - 4 * r() - (i % 3 ? 2 : 0), pan: (r() * 2 - 1) * w * 0.9, h: r() });
+  }
+  const build = T.build * (1 + 0.6 * d);
+  const start = mixc(AMBER, BLUE, d);
+  const end = tone >= 0 ? mixc(mixc(start, NIGHT, 0.35), CREAM, tone) : mixc(mixc(start, NIGHT, 0.35), [12, 20, 36], -tone);
+  return { T, d, tone, preMs, rt, erDb, tailDb, lowCut, highCut, ers, build, start, end, tEnd: p.decay * lowMul * 1.03 };
+}
+// tail level (dB vs the voice) at a time after the pre-delay, for one band
+function tailDb(m, t, band) {
+  const b = m.build / 1000;
+  const grow = t < b ? Math.max(-30, 20 * Math.log10(Math.max(t, 1e-4) / b)) : 0;
+  const off = band === 'low' ? m.lowCut + 1 : band === 'high' ? m.highCut - 2 - 6 * m.d : 0;
+  return m.tailDb + off + grow - 60 * t / m.rt[band];
+}
+
+// ---------------------------------------------------------------- simulated voice (a sung phrase, looped)
+const PHRASE = [[0.00, 0.28, 0.80, 0], [0.34, 0.20, 0.62, 1], [0.60, 0.52, 0.92, 0], [1.24, 0.24, 0.70, 0],
+  [1.54, 0.70, 1.00, 1], [2.42, 0.18, 0.58, 0], [2.66, 0.95, 0.86, 0], [4.70, 0.14, 0.95, 0], [4.92, 0.42, 0.76, 1]];
+const LOOP = 6.8;
+function voiceAt(t) {
+  let v = 0, sib = 0;
+  for (const [s0, l, a, si] of PHRASE) {
+    const u = t - s0;
+    if (u < 0 || u > l + 0.3) continue;
+    const e = a * Math.min(1, u / 0.018) * (u > l ? Math.exp(-(u - l) / 0.05) : 1) * (1 + 0.05 * Math.sin(2 * Math.PI * 5.5 * u));
+    v = Math.max(v, e);
+    if (si && u > l - 0.08 && u < l) sib = 1;
+  }
+  return { v, sib };
+}
+
+function newSim() {
+  return { t: 0.2, hist: [], E: { low: 0, mid: 0, high: 0 }, er: 0, vf: 0, prevV: 0, onsets: [], vNow: 0, duckDb: 0, deessDb: 0 };
+}
+function stepSim(s, p, m, dt, bypass) {
+  s.t += dt;
+  const vo = voiceAt(s.t % LOOP);
+  s.hist.push([s.t, vo.v, vo.sib]);
+  while (s.hist.length > 2 && s.hist[0][0] < s.t - 0.6) s.hist.shift();
+  const td = s.t - m.preMs / 1000;
+  let vd = 0, sd = 0;
+  for (let i = s.hist.length - 1; i >= 0; i--) if (s.hist[i][0] <= td) { vd = s.hist[i][1]; sd = s.hist[i][2]; break; }
+  const deess = p.deess > 0 && sd ? -p.deess * 0.85 : 0;
+  s.deessDb += (deess - s.deessDb) * (1 - Math.exp(-dt / 0.02));
+  const inp = bypass ? 0 : vd * Math.pow(10, s.deessDb / 20);
+  const k = vo.v > s.vf ? 1 - Math.exp(-dt / 0.02) : 1 - Math.exp(-dt / 0.35);
+  s.vf += (vo.v - s.vf) * k;
+  s.duckDb = -(p.duck / 100) * 14 * Math.min(1, s.vf * 1.3);
+  for (const b of ['low', 'mid', 'high']) {
+    const a = Math.exp(-6.91 * dt / m.rt[b]);
+    s.E[b] = s.E[b] * a + (1 - a) * inp * inp;
+  }
+  s.er = Math.max(s.er * Math.exp(-dt / 0.07), m.T.erN ? inp : 0);
+  if (!bypass && vo.v > 0.35 && s.prevV <= 0.35) s.onsets.push({ t: s.t + m.preMs / 1000, a: vo.v });
+  s.prevV = vo.v;
+  s.vNow = vo.v;
+  while (s.onsets.length && s.t - s.onsets[0].t > m.tEnd + 0.2) s.onsets.shift();
+}
+const liveDb = (s, m, b) => 10 * Math.log10(s.E[b] + 1e-9) + m.tailDb + s.duckDb;
+
+// ---------------------------------------------------------------- shared canvas pieces
+function setFont(g, w, px, ls) { g.font = `${w} ${px}px Satoshi, system-ui, sans-serif`; try { g.letterSpacing = (ls || 0) + 'px'; } catch (e) {} }
+function drawHeader(g, W, p, m, s, legend) {
+  setFont(g, 400, 11, 1.8);
+  g.textBaseline = 'middle';
+  let x = 24;
+  for (const [c, label] of legend) {
+    g.fillStyle = rgba(c, 1); g.beginPath(); g.arc(x + 4, 16, 4, 0, 7); g.fill();
+    g.fillStyle = '#7A7A7A'; g.fillText(label, x + 15, 16.5);
+    x += 30 + g.measureText(label).width;
+  }
+  const parts = [`DECAY ${fmtDecay(p.decay).toUpperCase()}`, `PRE ${p.sync ? NOTES[p.note].n + ' = ' + Math.round(m.preMs) + ' MS' : Math.round(m.preMs) + ' MS'}`];
+  if (p.duck > 0) parts.push(`DUCK ${s.duckDb.toFixed(1)} DB`);
+  if (p.deess > 0) parts.push(`DE-ESS ${s.deessDb.toFixed(1)} DB`);
+  const txt = parts.join('  ·  ');
+  g.textAlign = 'right'; g.fillStyle = '#7A7A7A'; g.fillText(txt.replace(/-/g, '−').replace('DE−ESS', 'DE-ESS'), W - 24, 16.5);
+  g.textAlign = 'left';
+}
+function glowDot(g, x, y, r, c, a, glow) {
+  if (glow > 0) {
+    const gr = g.createRadialGradient(x, y, 0, x, y, r * 4.5);
+    gr.addColorStop(0, rgba(c, 0.45 * glow * a)); gr.addColorStop(1, rgba(c, 0));
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 4.5, 0, 7); g.fill();
+  }
+  g.fillStyle = rgba(c, a); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+}
+function voiceNode(g, x, y, r, v) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r * 3.2);
+  gr.addColorStop(0, `rgba(255,255,255,${(0.10 + 0.22 * v).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 3.2, 0, 7); g.fill();
+  g.fillStyle = '#141414'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.strokeStyle = '#F2F2F2'; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  g.fillStyle = '#F2F2F2'; g.beginPath(); g.arc(x, y, r * 0.32, 0, 7); g.fill();
+}
+
+// Direction B — timeline: voice, pre-delay gap, early reflections and the tail falling (level in dB over time).
+// The time axis is warped (fine at the start, compressed later) so 0.2 s and 10 s both read well.
+function timelineGeom(W, H, p, m, fix) {
+  const x0 = 70, x1 = W - 58, yTop = 40, yBot = H - 30;
+  const tp = m.preMs / 1000;
+  // two linear zones: the start (voice, gap, early reflections) magnified on the left 30%, the tail on the rest
+  const ts = fix ? fix.ts : Math.max(0.03, tp + m.T.erSpan * (1 - 0.35 * m.d) / 1000 + 0.02);
+  const T = fix ? fix.T : Math.max(ts * 1.6, (tp + m.tEnd) * 1.05);
+  const xs = x0 + (x1 - x0) * 0.3;
+  const X = (t) => t <= ts ? x0 + (xs - x0) * Math.max(0, t) / ts : xs + (x1 - xs) * (t - ts) / (T - ts);
+  const tOf = (x) => x <= xs ? (x - x0) / (xs - x0) * ts : ts + (x - xs) / (x1 - xs) * (T - ts);
+  const range = 60 - m.tailDb; // the baseline is where the tail has fallen 60 dB: the curve meets it at Decay
+  const Y = (db) => yTop + (yBot - yTop) * clamp(-db / range, 0, 1);
+  return { x0, x1, xs, yTop, yBot, T, ts, X, tOf, Y };
+}
+function niceTicks(a, b, n) {
+  const span = b - a, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((v) => v >= raw) || 10 * mag;
+  const out = [];
+  for (let t = Math.ceil(a / step - 1e-9) * step; t <= b + 1e-9; t += step) out.push(+t.toFixed(6));
+  return out;
+}
+function drawVisual(g, W, H, p, m, s, ui) {
+  const G = timelineGeom(W, H, p, m, ui.dragT || null);
+  const { x0, x1, xs, yTop, yBot, T, ts, X, Y } = G;
+  const tp = m.preMs / 1000;
+  drawHeader(g, W, p, m, s, [[WHITE, 'VOICE'], [AMBER, 'EARLY'], [mixc(m.start, m.end, 0.3), 'TAIL']]);
+  // grid: time lines with labels, and -20 / -40 dB
+  setFont(g, 400, 10, 0.8); g.textAlign = 'center';
+  const tk = niceTicks(0, ts, 3).filter((t) => t > 0 && t < ts * 0.92).concat(niceTicks(ts, T, 5).filter((t) => t > ts * 1.08 || t === 0));
+  let lastX = -99;
+  for (const t of tk) {
+    const x = X(t);
+    g.fillStyle = 'rgba(255,255,255,0.035)'; g.fillRect(x - 0.5, yTop - 8, 1, yBot - yTop + 8);
+    if (x - lastX > 40 && x < x1 + 2) { g.fillStyle = '#5E5E5E'; g.fillText(fmtT(t), x, yBot + 14); lastX = x; }
+  }
+  // the scale changes here: a small break on the baseline
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(xs - 4, yBot + 4); g.lineTo(xs - 1, yBot - 4); g.moveTo(xs + 1, yBot + 4); g.lineTo(xs + 4, yBot - 4); g.stroke();
+  g.textAlign = 'left';
+  for (const db of [-20, -40]) { g.fillStyle = 'rgba(255,255,255,0.025)'; g.fillRect(x0, Y(db) - 0.5, x1 - x0, 1); }
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(x0 - 16, yBot - 0.5, x1 - x0 + 16, 1);
+  setFont(g, 400, 10, 0.8); g.fillStyle = '#5E5E5E'; g.textAlign = 'right';
+  g.fillText('0 dB', x0 - 22, Y(0) + 1); g.textAlign = 'left';
+  // pre-delay gap
+  const xp = X(tp);
+  if (xp - x0 > 2) {
+    g.fillStyle = 'rgba(255,255,255,0.022)'; g.fillRect(x0, yTop - 8, xp - x0, yBot - yTop + 8);
+    g.strokeStyle = rgba(AMBER, 0.55); g.lineWidth = 1; g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(xp + 0.5, yTop - 8); g.lineTo(xp + 0.5, yBot); g.stroke(); g.setLineDash([]);
+    if (xp - x0 > 44) {
+      setFont(g, 500, 10, 1.4); g.fillStyle = rgba(AMBER, 0.85); g.textAlign = 'center';
+      g.fillText('PRE', (x0 + xp) / 2, yTop + 4); g.textAlign = 'left';
+    }
+  }
+  // tail: mid band filled, low and high bands as lines; it falls further while Ducking acts
+  const live = clamp((liveDb(s, m, 'mid') - m.tailDb + 40) / 40, 0, 1);
+  const wob = (t) => p.motion > 0 ? (p.motion / 100) * 1.8 * Math.sin(2 * Math.PI * (0.7 * s.t + t * 3.1)) * Math.min(1, t * 4) : 0;
+  const N = 160, pts = { low: [], mid: [], high: [] };
+  for (const b of ['low', 'mid', 'high']) {
+    const tEnd = Math.min(T - tp, m.rt[b] * 1.02);
+    for (let i = 0; i <= N; i++) {
+      const t = tEnd * Math.pow(i / N, 1.6);
+      pts[b].push([X(tp + t), Y(tailDb(m, t, b) + s.duckDb + wob(t))]);
+    }
+  }
+  const xEnd = X(tp + m.rt.mid);
+  const gr = g.createLinearGradient(xp, 0, Math.max(xp + 1, xEnd), 0);
+  gr.addColorStop(0, rgba(m.start, 0.20 + 0.42 * live)); gr.addColorStop(1, rgba(m.end, 0.10 + 0.14 * live));
+  g.fillStyle = gr; g.beginPath(); g.moveTo(xp, yBot);
+  for (const [x, y] of pts.mid) g.lineTo(x, y);
+  g.lineTo(pts.mid[N][0], yBot); g.closePath(); g.fill();
+  const sg = g.createLinearGradient(xp, 0, Math.max(xp + 1, xEnd), 0);
+  sg.addColorStop(0, rgba(m.start, 0.95)); sg.addColorStop(1, rgba(m.end, 0.9));
+  g.strokeStyle = sg; g.lineWidth = 1.6; g.beginPath();
+  pts.mid.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+  const line = (arr, c, a, wdt, dash) => {
+    g.strokeStyle = rgba(c, a); g.lineWidth = wdt; g.setLineDash(dash || []); g.beginPath();
+    arr.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.setLineDash([]);
+  };
+  line(pts.low, DEEP, 0.9, 1.1);
+  const hiC = m.tone >= 0 ? mixc(m.end, CREAM, 0.4) : mixc(m.start, [120, 140, 170], 0.5);
+  line(pts.high, hiC, 0.75, 1.1, [4, 3]);
+  setFont(g, 500, 9.5, 1.2);
+  const lab = (arr, txt, c) => { const q = arr[Math.floor(N * 0.62)]; g.fillStyle = rgba(c, 0.8); g.fillText(txt, q[0] + 4, q[1] - 5); };
+  lab(pts.high, 'HIGHS', hiC); lab(pts.low, 'LOWS', [70, 110, 170]);
+  // early reflections
+  for (const e of m.ers) {
+    const x = X(tp + e.t / 1000), y = Y(e.db + (s.duckDb * 0.3));
+    g.fillStyle = rgba(AMBER, 0.22 + 0.55 * s.er); g.fillRect(x - 0.6, y, 1.2, yBot - y);
+    glowDot(g, x, y, 2.4, AMBER, 0.6 + 0.4 * s.er, s.er);
+  }
+  // the voice at time 0 (live level)
+  const yv = Y(-(60 - m.tailDb) * (1 - clamp(s.vNow, 0, 1)) - 2);
+  const vg = g.createLinearGradient(0, yBot, 0, yv);
+  vg.addColorStop(0, 'rgba(242,242,242,0.25)'); vg.addColorStop(1, 'rgba(242,242,242,0.95)');
+  g.fillStyle = vg; g.beginPath(); g.roundRect(x0 - 3, yv, 6, Math.max(1, yBot - yv), 3); g.fill();
+  if (s.vNow > 0.05) glowDot(g, x0, yv, 0.1, WHITE, 0, s.vNow * 0.8);
+  // live tail meter (right edge)
+  const mx = W - 30, yl = Y(clamp(liveDb(s, m, 'mid'), m.tailDb - 60, 0));
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.roundRect(mx - 2, yTop, 4, yBot - yTop, 2); g.fill();
+  g.fillStyle = rgba(m.start, 0.95); g.beginPath(); g.roundRect(mx - 2, yl, 4, Math.max(0, yBot - yl), 2); g.fill();
+  setFont(g, 400, 9, 1.2); g.fillStyle = '#5E5E5E'; g.textAlign = 'center'; g.fillText('TAIL', mx, yBot + 14); g.textAlign = 'left';
+  // handles: end of the tail (Decay) and the gap edge (Pre-delay)
+  const hx = X(tp + p.decay), hot = ui.hover || ui.drag;
+  g.strokeStyle = rgba(WHITE, hot ? 0.9 : 0.35); g.lineWidth = 1.4; g.fillStyle = '#141414';
+  g.beginPath(); g.arc(hx, yBot, hot ? 5 : 4, 0, 7); g.fill(); g.stroke();
+  if (hot) {
+    setFont(g, 500, 10, 1); g.fillStyle = '#DCDCDC'; g.textAlign = 'center';
+    g.fillText(fmtDecay(p.decay), hx, yBot - 10); g.textAlign = 'left';
+    g.fillStyle = rgba(AMBER, 0.9); g.beginPath(); g.arc(xp, yTop - 8, 3.5, 0, 7); g.fill();
+  }
+  if (ui.bypass) { g.fillStyle = 'rgba(14,14,14,0.55)'; g.fillRect(0, 0, W, H); }
+}
+// drag in the display: tail end = Decay, gap edge = Pre-delay, anywhere else up/down = Distance
+function visualDragStart(x, y, W, H, p, m) {
+  const G = timelineGeom(W, H, p, m);
+  const tp = m.preMs / 1000;
+  if (Math.abs(x - G.X(tp + p.decay)) < 18) return { mode: 'decay', T: { T: G.T, ts: G.ts } };
+  if (Math.abs(x - G.X(tp)) < 12 && !p.sync) return { mode: 'pre', T: { T: G.T, ts: G.ts } };
+  return { mode: 'dist', y0: y, d0: p.dist, T: { T: G.T, ts: G.ts } };
+}
+function visualDragMove(st, x, y, W, H, p, m) {
+  const G = timelineGeom(W, H, p, m, st.T);
+  const t = G.tOf(x);
+  if (st.mode === 'decay') return { decay: clamp(+(t - m.preMs / 1000).toFixed(3), 0.2, 10) };
+  if (st.mode === 'pre') return { pre: clamp(Math.round(t * 1000), 0, 200) };
+  return { dist: clamp(Math.round(st.d0 - (y - st.y0) * 0.6), 0, 100) };
+}
+const VISUAL_HELP = 'Display — voice, pre-delay gap, early reflections and the tail falling. Drag the tail end = Decay · the gap edge = Pre-delay · up/down = Distance';
+
+class Component extends DCLogic {
+  cur() {
+    if (!this._init) {
+      const pr = PRESETS.find((x) => x.name === (this.props.preset || 'Default')) || PRESETS[0];
+      const base = Object.assign({}, DEF, pr); delete base.name;
+      this._init = { slot: 'A', A: base, B: Object.assign({}, base), adv: !!this.props.advanced, help: 'idle', bypass: false, preset: PRESETS.indexOf(pr) };
+    }
+    return this.state && this.state.A ? this.state : this._init;
+  }
+  P() { const c = this.cur(); return c[c.slot]; }
+  upd(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  setP(o) { const c = this.cur(); this.upd({ [c.slot]: Object.assign({}, c[c.slot], o) }); }
+  loadPreset(i) {
+    const n = (i + PRESETS.length) % PRESETS.length, pr = Object.assign({}, DEF, PRESETS[n]); delete pr.name;
+    const c = this.cur(); this.upd({ preset: n, [c.slot]: pr });
+  }
+  componentDidMount() {
+    this.sim = newSim(); this.last = performance.now();
+    const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  frame() {
+    const now = performance.now(); let dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
+    const c = this.cur(), p = c[c.slot], m = model(p);
+    if (!this.sim) this.sim = newSim();
+    while (dt > 1e-6) { const h = Math.min(dt, 1 / 60); stepSim(this.sim, p, m, h, c.bypass); dt -= h; }
+    const cv = this.cv;
+    if (!cv || !cv.getContext) return;
+    const g = cv.getContext('2d');
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 1000, 178);
+    drawVisual(g, 1000, 178, p, m, this.sim, { hover: this.vHover, drag: !!this.drag, dragT: this.drag ? this.drag.T : null, bypass: c.bypass });
+  }
+  vpos(e) { const r = e.currentTarget.getBoundingClientRect(); return [(e.clientX - r.left) * 1000 / r.width, (e.clientY - r.top) * 178 / r.height]; }
+  renderVals() {
+    const c = this.cur(), p = c[c.slot];
+    const help = (k) => () => this.upd({ help: k });
+    const num = (e) => +e.target.value;
+    const pct = (x) => (clamp(x, 0, 1000) / 10).toFixed(2);
+    const decX = xFromDecay(p.decay), toneX = (p.tone + 100) * 5, preX = p.sync ? p.note * 1000 / 3 : p.pre * 5;
+    const segOn = 'height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: #F2B53B; color: #141414; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer';
+    const segOff = 'height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: #A8A8A8; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer';
+    const abOn = 'width: 36px; height: 36px; border: 0; border-radius: 18px; background: #F2B53B; color: #141414; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer';
+    const abOff = 'width: 36px; height: 36px; border: 0; border-radius: 18px; background: none; color: #A8A8A8; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer';
+    const btnOn = 'width: 100%; height: 38px; border-radius: 19px; border: 1px solid rgba(242,181,59,0.75); background: #3A2E17; color: #F2B53B; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; cursor: pointer';
+    const btnOff = 'width: 100%; height: 38px; border-radius: 19px; border: 1px solid #2A2A2A; background: #1A1A1A; color: #DCDCDC; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; cursor: pointer';
+    const preset = PRESETS[c.preset];
+    const pr = Object.assign({}, DEF, preset); delete pr.name;
+    const dirty = Object.keys(DEF).some((k) => pr[k] !== p[k]);
+    const toneL = Math.min(50, toneX / 10), toneW = Math.abs(toneX / 10 - 50);
+    const adv = (key, x, txt) => ({ pct: pct(x), x, txt, set: (e) => this.setP({ [key]: ADVMAP[key](num(e)) }), dbl: () => this.setP({ [key]: DEF[key] }), hover: help(key) });
+    const ADVMAP = { deess: (x) => Math.round(x / 1000 * 24) / 2, duck: (x) => Math.round(x / 10), hp: hpFromX, lp: lpFromX, motion: (x) => Math.round(x / 10), width: (x) => Math.round(x * 0.15) };
+    return {
+      setCanvas: (el) => { this.cv = el; },
+      presetName: preset.name, presetDot: dirty ? '•' : '',
+      prevPreset: () => this.loadPreset(c.preset - 1), nextPreset: () => this.loadPreset(c.preset + 1),
+      mixTxt: `${p.mix}%`, outTxt: `${p.out.toFixed(1)} dB`,
+      aStyle: c.slot === 'A' ? abOn : abOff, bStyle: c.slot === 'B' ? abOn : abOff,
+      pickA: () => this.upd({ slot: 'A' }), pickB: () => this.upd({ slot: 'B' }),
+      bypassBg: c.bypass ? '#1A1A1A' : '#2A2214', bypassRing: c.bypass ? '#2A2A2A' : 'rgba(242,181,59,0.55)', bypassIcon: c.bypass ? '#7A7A7A' : '#F2B53B',
+      toggleBypass: () => this.upd({ bypass: !c.bypass }),
+      distTxt: `${p.dist}`, distPct: p.dist, distX: p.dist * 10,
+      onDist: (e) => this.setP({ dist: Math.round(num(e) / 10) }), dblDist: () => this.setP({ dist: DEF.dist }),
+      types: TYPES.map((t) => ({ name: t, style: t === p.type ? segOn : segOff, pick: () => this.setP({ type: t }) })),
+      decTxt: fmtDecay(p.decay), decPct: pct(decX), decX: Math.round(decX),
+      onDec: (e) => { const s = decayFromX(num(e)); this.setP({ decay: s < 1 ? Math.round(s * 100) / 100 : Math.round(s * 20) / 20 }); }, dblDec: () => this.setP({ decay: DEF.decay }),
+      toneTxt: fmtTone(p.tone), tonePct: pct(toneX), toneL: toneL.toFixed(2), toneW: toneW.toFixed(2), toneX,
+      onTone: (e) => this.setP({ tone: Math.round(num(e) / 5) - 100 }), dblTone: () => this.setP({ tone: 0 }),
+      preTxt: fmtPre(p), prePct: pct(preX), preX: Math.round(preX),
+      onPre: (e) => this.setP(p.sync ? { note: Math.round(num(e) / 1000 * 3) } : { pre: Math.round(num(e) / 5) }),
+      dblPre: () => this.setP(p.sync ? { note: DEF.note } : { pre: DEF.pre }),
+      syncBg: p.sync ? '#3A2E17' : '#141414', syncRing: p.sync ? 'rgba(242,181,59,0.75)' : '#2A2A2A', syncColor: p.sync ? '#F2B53B' : '#858585',
+      toggleSync: () => this.setP({ sync: !p.sync }),
+      adv: c.adv, toggleAdv: () => this.upd({ adv: !c.adv }), moreRing: c.adv ? 'rgba(242,181,59,0.8)' : '#2A2A2A',
+      a: {
+        deess: adv('deess', p.deess / 12 * 1000, p.deess > 0 ? `−${p.deess.toFixed(1)} dB` : 'Off'),
+        duck: adv('duck', p.duck * 10, `${p.duck}%`),
+        hp: adv('hp', xFromHp(p.hp), fmtHz(p.hp)),
+        lp: adv('lp', xFromLp(p.lp), fmtHz(p.lp)),
+        motion: adv('motion', p.motion * 10, `${p.motion}`),
+        width: adv('width', p.width / 0.15, `${p.width}%`)
+      },
+      lowMonoStyle: p.lowMono ? btnOn : btnOff, toggleLowMono: () => this.setP({ lowMono: !p.lowMono }),
+      monoStyle: p.monoCheck ? btnOn : btnOff, toggleMono: () => this.setP({ monoCheck: !p.monoCheck }),
+      helpTxt: c.help === 'visual' ? VISUAL_HELP : (HELP[c.help] || HELP.idle),
+      h: { presets: help('presets'), mix: help('mix'), out: help('out'), ab: help('ab'), bypass: help('bypass'), distance: help('distance'), type: help('type'),
+        decay: help('decay'), tone: help('tone'), pre: help('pre'), sync: help('sync'), more: help('more'), lowMono: help('lowMono'), monoCheck: help('monoCheck'), visual: help('visual') },
+      hOff: help('idle'),
+      vEnter: () => { this.vHover = true; this.upd({ help: 'visual' }); },
+      vLeave: () => { this.vHover = false; if (!this.drag) this.upd({ help: 'idle' }); },
+      vDown: (e) => {
+        const [x, y] = this.vpos(e), cc = this.cur(), pp = cc[cc.slot];
+        const st = visualDragStart(x, y, 1000, 178, pp, model(pp));
+        if (!st) return;
+        this.drag = st; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+      },
+      vMove: (e) => {
+        if (!this.drag) return;
+        const [x, y] = this.vpos(e), cc = this.cur(), pp = cc[cc.slot];
+        const o = visualDragMove(this.drag, x, y, 1000, 178, pp, model(pp));
+        if (o) this.setP(o);
+      },
+      vUp: () => { this.drag = null; },
+      visualCursor: typeof visualDragStart === 'function' && visualDragStart(0, 0, 1000, 178, p, model(p)) ? 'ns-resize' : 'default'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
