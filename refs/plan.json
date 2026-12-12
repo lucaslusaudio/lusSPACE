@@ -25,6 +25,9 @@
   },
   "capitol": {
    "path": "C:/Program Files/Common Files/VST3/uaudio_capitol_chambers.vst3/Contents/x86_64-win/uaudio_capitol_chambers.vst3"
+  },
+  "valhallaroom": {
+   "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaRoom.vst3"
   }
  },
  "renders": [
@@ -733,6 +736,86 @@
     "snare",
     "vox"
    ]
+  },
+  {
+   "name": "curto_vvv_dark-vocal-room",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/curto_vvv_dark-vocal-room.state"
+  },
+  {
+   "name": "curto_vvv_short-dark-snare-room",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "state": "states/curto_vvv_short-dark-snare-room.state"
+  },
+  {
+   "name": "curto_vvv",
+   "plugin": "vintageverb",
+   "kind": "reverb",
+   "params": {
+    "mix": 100,
+    "predelay": 0,
+    "colormode": "eighties"
+   },
+   "sweep": {
+    "reverbmode": [
+     "Room",
+     "Chamber"
+    ],
+    "size": [
+     40,
+     100
+    ],
+    "decay": [
+     "0.30 s",
+     "0.50 s",
+     "0.80 s"
+    ]
+   }
+  },
+  {
+   "name": "curto_vroom",
+   "plugin": "valhallaroom",
+   "kind": "reverb",
+   "params": {
+    "mix": 100,
+    "predelay": 0
+   },
+   "sweep": {
+    "type": [
+     "Dark Room",
+     "Dark Chamber"
+    ],
+    "decay": [
+     "0.30 s ",
+     "0.50 s ",
+     "0.80 s "
+    ]
+   }
+  },
+  {
+   "name": "curto_vroom_large",
+   "plugin": "valhallaroom",
+   "kind": "reverb",
+   "params": {
+    "mix": 100,
+    "predelay": 0,
+    "type": "Large Chamber"
+   },
+   "sweep": {
+    "decay": [
+     "0.30 s ",
+     "0.50 s ",
+     "0.80 s "
+    ]
+   }
+  },
+  {
+   "name": "lus_vroom_instrumentalverb",
+   "plugin": "valhallaroom",
+   "kind": "reverb",
+   "state": "states/lus_vroom_instrumentalverb.state"
   }
  ]
 }

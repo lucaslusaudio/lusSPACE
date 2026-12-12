@@ -104,7 +104,10 @@ def ned_curve(x, sr, step_ms=1.0, win_ms=20.0):
 
 def resonance(y, sr, a, b, nfft=8192, fmin=200, fmax=8000, rng_seed=1):
     """Persistent peaks in the decaying tail (metallic ringing), relative to what noise with the same
-    decay gives. Returns (excess_db, top frequencies)."""
+    decay gives. Returns (excess_db, top frequencies, frames); None when the tail is too short to tell."""
+    if b - a < nfft * 2:
+        return None, [], 0
+
     def avg_ratio(sig):
         acc, cnt = 0, 0
         for ch in sig:
@@ -120,7 +123,7 @@ def resonance(y, sr, a, b, nfft=8192, fmin=200, fmax=8000, rng_seed=1):
         return f, (acc / max(cnt, 1)) if cnt else None, cnt
 
     f, R, cnt = avg_ratio(y)
-    if R is None or b - a < nfft * 2:
+    if R is None:
         return None, [], 0
     band = (f >= fmin) & (f <= fmax)
     env = np.sqrt(energy_env(np.sum(y[:, a:b] ** 2, axis=0) / y.shape[0], sr, 20))

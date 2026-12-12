@@ -148,6 +148,13 @@ def main():
         check('decorr_ms found', m3['decorr_ms'], 1, 3000)
         check('tv 4k > tv 250 (more at the top)', m3['tv_bands_db']['4000'] - m3['tv_bands_db']['250'], 3, 60)
 
+        print('Very short room: RT60 0.2 s (too short for the resonance measure, the rest still works)')
+        d, meta = fake_render(root, 'verb_short', 'reverb', conv_system(noise_ir(sr, 0.2, 5, 1.0, 2)))
+        ms, _ = A.analyze_reverb(d, meta)
+        check('rt60_s', ms['rt60_s'], 0.185, 0.215)
+        check('edt_s', ms['edt_s'], 0.17, 0.23)
+        check('resonance skipped', 1.0 if ms['resonance_db'] is None else 0.0, 1, 1)
+
         print('Synthetic delay: 320 ms, feedback 0.6 (-4.44 dB), LP 4 kHz in the loop')
         d, meta = fake_render(root, 'dly', 'delay', delay_system(320, 0.6, lp_hz=4000))
         m, _ = A.analyze_delay(d, meta)

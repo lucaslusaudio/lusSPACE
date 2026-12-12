@@ -1,0 +1,97 @@
+{
+ "plugin": {
+  "path": "C:/Program Files/Common Files/VST3/ValhallaDSP/ValhallaRoom.vst3",
+  "shell": null,
+  "name": "ValhallaRoom",
+  "version": "1.6.2",
+  "manufacturer_name": "Valhalla DSP, LLC",
+  "reported_latency_samples": 0
+ },
+ "preset": "#LUS InstrumentalVerb",
+ "params": {
+  "mix": {
+   "value": "100.00 % ",
+   "raw": 1.0
+  },
+  "predelay": {
+   "value": "0.00 ms ",
+   "raw": 0.0
+  },
+  "decay": {
+   "value": "1.48 s ",
+   "raw": 0.013813814148306847
+  },
+  "highcut": {
+   "value": "8540.00 Hz ",
+   "raw": 0.5664429664611816
+  },
+  "earlylatemix": {
+   "value": "71.20 % ",
+   "raw": 0.7120000123977661
+  },
+  "latesize": {
+   "value": "0.85",
+   "raw": 0.8500000238418579
+  },
+  "latecross": {
+   "value": "0.76",
+   "raw": 0.7599999904632568
+  },
+  "latemodrate": {
+   "value": "0.52 Hz ",
+   "raw": 0.09494949132204056
+  },
+  "latemoddepth": {
+   "value": "0.13",
+   "raw": 0.12999999523162842
+  },
+  "rtbassmultiply": {
+   "value": "0.80 X ",
+   "raw": 0.20000000298023224
+  },
+  "rtxover": {
+   "value": "1170.00 Hz ",
+   "raw": 0.10808081179857254
+  },
+  "rthighmultiply": {
+   "value": "0.10 X ",
+   "raw": 0.0
+  },
+  "rthighxover": {
+   "value": "5210.00 Hz ",
+   "raw": 0.34295302629470825
+  },
+  "earlysize": {
+   "value": "41.70 ms ",
+   "raw": 0.040740739554166794
+  },
+  "earlycross": {
+   "value": "0.13",
+   "raw": 0.12999999523162842
+  },
+  "earlymodrate": {
+   "value": "0.65 Hz ",
+   "raw": 0.12121212482452393
+  },
+  "earlymoddepth": {
+   "value": "0.11",
+   "raw": 0.10999999940395355
+  },
+  "earlysend": {
+   "value": "0.00",
+   "raw": 0.0
+  },
+  "diffusion": {
+   "value": "1.00",
+   "raw": 1.0
+  },
+  "type": {
+   "value": "Large Chamber",
+   "raw": 0.3333333432674408
+  },
+  "bypass": {
+   "value": "Off",
+   "raw": 0.0
+  }
+ }
+}
