@@ -5,7 +5,7 @@ código, no esquema do lusRACK:
 
 | Plugin | O que é | Estado |
 |---|---|---|
-| **lusVERB** | reverb | 0.1.1: interface pronta, som ainda passa limpo |
+| **lusVERB** | reverb | 0.2.0: Chamber pronto para o teste no Reaper |
 | **lusECHO** | delay com textura | conceito |
 | **lusSPACE** | os dois juntos, com roteamento delay → reverb, em série ou em paralelo | conceito |
 
@@ -69,10 +69,14 @@ código, no esquema do lusRACK:
 
 ## Como o trabalho se divide
 
-- **Conversa no Claude (app):** conceito, especificação, protótipo do motor, análise das medições e
-  renders às cegas em `.wav`. É onde acontece a busca sonora.
-- **Claude Code no Windows:** renders das referências com o kit (`refkit/`), compilar o VST3, instalar
-  no Reaper, CPU real, releases.
+Revisto em 12/12/2026: a busca sonora passou para o Claude Code, porque os áudios das referências
+(8 GB, fora do git), o VST3 e o Reaper estão no Windows.
+
+- **Conversa no Claude (app):** conceito, mockups de interface e segunda opinião (ler o código e as
+  medições e criticar).
+- **Claude Code no Windows:** motor, medições com o kit (`refkit/`), renders às cegas contra as
+  referências, VST3, instalação no Reaper, CPU, releases.
+- **Lucas:** ouvir e decidir.
 - **Este README é a memória comum.** Toda decisão entra aqui; as medições ficam em `refs/results/`.
 
 ## Kit de medição das referências
@@ -91,9 +95,21 @@ Conferido com respostas conhecidas (`refkit/selftest.py`, ALL PASSED em 10/12).
 2. ~~Mockup da interface do lusVERB~~ (aprovado em 12/12: `docs/ui/lusVERB/SPEC_UI.md`).
 3. ~~Projeto JUCE e interface do lusVERB~~ (12/12, 0.1.1 instalada no Reaper do Lucas). O som passa limpo e a
    área visual usa o modelo do mockup, movido pelo nível real da entrada. Fotos: `docs/ui/lusVERB/plugin/`.
-4. **Agora:** motor do Chamber. Especificação em `docs/lusVERB-SPEC.md` (alvos na seção 3, encaixe no
-   plugin na seção 9). Protótipo na conversa do app; renders às cegas contra as referências no Windows,
-   porque os áudios delas ficam fora do git. O alcance da Distance fecha ouvindo.
+4. ~~Motor do Chamber~~ (12/12, **0.2.0**): três rodadas às cegas contra o Capitol e o VintageVerb. Na voz, o
+   lusVERB ficou em 1º; na caixa, o impacto vem com a Distance em 15 a 20. História e números na seção 5 de
+   `docs/lusVERB-SPEC.md`; som em `Source/dsp/ReverbEngine.h`.
+5. ~~Chamber no Reaper~~: o Lucas testou a 0.2.0 no Reaper e **aprovou** ("gostei muito", 15/12).
+6. Próximo, a confirmar com o Lucas: Room, depois Plate, Hall e os presets de fábrica.
+
+## Reaper fechado, mas com o processo rodando (achado em 12/12)
+
+Causa: plugins nossos. A textura de granulado do fundo ficava numa variável permanente, presa à placa de vídeo, e só era
+solta quando o Reaper descarregava o plugin; nessa hora o driver da AMD trava o processo. Teste:
+`tools/unload_test.cpp`. Testados os instalados: travam
+o **lusRACK e os seis individuais** (0.24.0: `LusLookAndFeel.cpp`, `static const juce::Image tile`) e o lusVERB 0.1.x.
+Passam: lusVERB 0.2.0, lusEQ, lusLENS e lusLAYERS 0.2.0 (mas o código atual do lusLAYERS, v0.5, tem a mesma linha em
+`Theme.h`). lusVOCALREC: o teste não deu resposta. Corrigido no lusRACK 0.24.1
+(instalada em 12/12, com os seis individuais). Falta no lusLAYERS.
 
 ## Lista de próximas mudanças
 

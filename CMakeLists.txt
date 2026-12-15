@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 # Série espacial: lusVERB (agora), lusECHO e lusSPACE (depois), do mesmo código.
-project(lusSPACE VERSION 0.1.1 LANGUAGES C CXX)
+project(lusSPACE VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -73,4 +73,10 @@ if(LUS_BUILD_TOOLS)
         target_compile_definitions(${tool} PRIVATE $<TARGET_PROPERTY:lusVERB,COMPILE_DEFINITIONS>)
         target_link_libraries(${tool} PRIVATE lusVERB)
     endforeach()
+
+    # Abre e descarrega um .vst3 como uma DAW faria.
+    juce_add_console_app(lusverb_unload PRODUCT_NAME "lusverb_unload")
+    target_sources(lusverb_unload PRIVATE tools/unload_test.cpp)
+    target_compile_definitions(lusverb_unload PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
+    target_link_libraries(lusverb_unload PRIVATE juce::juce_audio_processors juce::juce_gui_basics juce::juce_recommended_config_flags)
 endif()

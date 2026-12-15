@@ -102,7 +102,7 @@ public:
         }
 
         // Cauda: o médio preenchido, o grave e o agudo em linhas. O Ducking abaixa, o Motion ondula.
-        const float bright = juce::jlimit (0.0f, 1.0f, (shown.tail + shown.duck + 40.0f) / 40.0f);
+        const float bright = juce::jlimit (0.0f, 1.0f, (shown.tail - r.tailDb + 40.0f) / 40.0f);
         constexpr int N = 160;
         std::array<std::array<juce::Point<float>, N + 1>, 3> pts;
         for (size_t b = 0; b < 3; ++b)
@@ -144,7 +144,7 @@ public:
         }
         const auto tag = font (W::medium, 9.5f, 0.126f);
         constexpr size_t iTag = 99; // 62% da curva
-        at (g, "HIGHS", pts[lus::high][iTag].x + 4, pts[lus::high][iTag].y - 5, tag, cHigh.withAlpha (0.8f), -1);
+        at (g, "HIGHS", pts[lus::high][iTag].x - 4, pts[lus::high][iTag].y + 8, tag, cHigh.withAlpha (0.8f), 1);
         at (g, "LOWS", pts[lus::low][iTag].x + 4, pts[lus::low][iTag].y - 5, tag, Colour (0xff466eaa).withAlpha (0.8f), -1);
 
         // Primeiras reflexões: brilham quando a voz canta
@@ -165,7 +165,7 @@ public:
         g.fillRoundedRectangle (x0 - 3, yv, 6, yBot - yv, juce::jmin (3.0f, (yBot - yv) * 0.5f));
 
         // Medidor da cauda, na borda direita
-        const float mx = (float) getWidth() - 30, yl = G.Y (juce::jlimit (r.tailDb - 60.0f, 0.0f, shown.tail + r.tailDb + shown.duck));
+        const float mx = (float) getWidth() - 30, yl = G.Y (juce::jlimit (r.tailDb - 60.0f, 0.0f, shown.tail));
         g.setColour (white.withAlpha (0.05f));
         g.fillRoundedRectangle (mx - 2, yTop, 4, yBot - yTop, 2);
         if (yBot - yl > 0.5f)

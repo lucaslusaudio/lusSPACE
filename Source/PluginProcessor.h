@@ -22,7 +22,8 @@ public:
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     bool isMidiEffect() const override { return false; }
-    double getTailLengthSeconds() const override { return 0.0; } // com o motor: o Decay
+    double getTailLengthSeconds() const override { return lus::VerbEngine::tailSeconds (readSettings()); }
+    void reset() override { resetNow.store (true); }
 
     // O bypass da DAW é o Bypass do plugin.
     juce::AudioProcessorParameter* getBypassParameter() const override { return apvts.getParameter (ids::bypass); }
@@ -50,6 +51,8 @@ private:
     void restore (juce::ValueTree tree); // completa o que faltar com o padrão e aplica
 
     std::atomic<float> bpm { 120.0f };
+    std::atomic<bool> resetNow { false };
+    bool wasPlaying = false;
     juce::ValueTree otherSlot; // o ajuste que não está ativo (A ou B)
     bool abIsB = false;
 

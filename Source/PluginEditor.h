@@ -78,6 +78,7 @@ private:
     int largestWidth() const; // o que cabe na tela em que a janela está
 
     LusVerbProcessor& proc;
+    juce::SharedResourcePointer<ui::Fonts> fonts; // antes de tudo: só sai da memória depois da janela
     juce::SharedResourcePointer<ui::Look> look;
     MainView main;
 

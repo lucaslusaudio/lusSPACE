@@ -22,9 +22,11 @@
 - Medições das referências: `refs/results/summary.md` (e `summary.json`).
 
 ## Divisão do trabalho
-- Conversa no app (nuvem, Linux): conceito, especificação, protótipo do motor, análise, renders às
-  cegas em `.wav`.
-- Claude Code no Windows: renders das referências (`refkit/`), build do VST3, Reaper, CPU, release.
+- Claude Code no Windows: motor, medições (`refkit/`), renders às cegas em `.wav`, VST3, Reaper, CPU,
+  release.
+- Conversa no app (nuvem, Linux): conceito, mockups de interface, segunda opinião.
+- Lucas: ouvir e decidir. No teste às cegas, nomes neutros (A, B, C...), mesmo volume, ordem sorteada;
+  o gabarito só depois da resposta dele.
 
 ## Kit de medição (`refkit/`, detalhes em `refkit/README.md`)
 - Python com numpy, scipy, pedalboard, matplotlib (`pip install -r refkit/requirements.txt`).
@@ -44,6 +46,8 @@
   `cmake -S . -B <pasta> -A x64 -DLUS_BUILD_TOOLS=ON` e `cmake --build <pasta> --config Release`. O cmake
   está dentro do Visual Studio Build Tools 2022. Para não baixar o JUCE de novo:
   `-DFETCHCONTENT_SOURCE_DIR_JUCE=<lusRACK>/build/_deps/juce-src`.
+- **Nunca** guardar imagem ou fonte em variável `static`: o plugin trava a DAW ao ser descarregado (o Reaper some da
+  tela e o processo fica rodando). Antes de instalar, `lusverb_unload <plugin.vst3> 5` precisa terminar em `ok`.
 - Instalar (só com o OK dele, Reaper fechado, pede administrador): `C:\Program Files\Steinberg\Lus Audio`.
   O Reaper que ele usa é o portátil `C:\Users\User\Desktop\CUSTOM REAPER`, que já lê essa pasta.
 - JUCE 8 + CMake, C++20, VST3 (Windows x64), como os outros plugins da linha.

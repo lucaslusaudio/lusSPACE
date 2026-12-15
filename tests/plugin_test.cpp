@@ -1,4 +1,4 @@
-// Testes do lusVERB (som limpo, parâmetros, sessão, A/B, presets e interface). Termina em "ALL PASSED".
+// Testes do lusVERB (som, parâmetros, sessão, A/B, presets e interface). Termina em "ALL PASSED".
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include "ui/Help.h"
@@ -19,35 +19,119 @@ static void set (LusVerbProcessor& p, const juce::String& id, float v)
 }
 static bool near (float a, float b, float tol = 0.01f) { return std::abs (a - b) <= tol; }
 
-// ---------------------------------------------------------------- som limpo
-static void passThrough()
+// ---------------------------------------------------------------- som
+static juce::AudioBuffer<float> noise (int n, int channels, int seed = 7, int length = -1)
 {
-    juce::Random rnd (7);
+    juce::Random rnd (seed);
+    juce::AudioBuffer<float> x (2, n);
+    x.clear();
+    for (int c = 0; c < channels; ++c)
+        for (int i = 0; i < (length < 0 ? n : length); ++i) x.setSample (c, i, rnd.nextFloat() - 0.5f);
+    return x;
+}
+// Passa x pelo plugin; bs = 0 sorteia o tamanho do buffer.
+static juce::AudioBuffer<float> render (LusVerbProcessor& p, juce::AudioBuffer<float> x, int channels, double fs, int bs)
+{
+    p.setPlayConfigDetails (channels, 2, fs, 1024);
+    p.prepareToPlay (fs, 1024);
     juce::MidiBuffer midi;
+    juce::Random rnd (3);
+    for (int i = 0; i < x.getNumSamples();)
+    {
+        const int n = juce::jmin (x.getNumSamples() - i, bs > 0 ? bs : 1 + rnd.nextInt (1024));
+        float* ch[2] { x.getWritePointer (0, i), x.getWritePointer (1, i) };
+        juce::AudioBuffer<float> part (ch, 2, n);
+        p.processBlock (part, midi);
+        i += n;
+    }
+    return x;
+}
+static float difference (const juce::AudioBuffer<float>& a, const juce::AudioBuffer<float>& b)
+{
+    float d = 0;
+    for (int c = 0; c < 2; ++c)
+        for (int i = 0; i < a.getNumSamples(); ++i) d = juce::jmax (d, std::abs (a.getSample (c, i) - b.getSample (c, i)));
+    return d;
+}
+static float rmsDb (const juce::AudioBuffer<float>& a, int from, int n)
+{
+    return juce::Decibels::gainToDecibels (0.7071f * std::hypot (a.getRMSLevel (0, from, n), a.getRMSLevel (1, from, n)), -300.0f);
+}
+
+static void sound()
+{
     for (const int channels : { 2, 1 })
-        for (const double fs : { 44100.0, 96000.0 })
+    {
+        const auto x = noise (48000, channels);
+        auto dry = x;
+        if (channels == 1) dry.copyFrom (1, 0, x, 0, 0, x.getNumSamples());
+        LusVerbProcessor p;
+        set (p, ids::bypass, 1);
+        check (juce::exactlyEqual (difference (render (p, x, channels, 48000, 0), dry), 0.0f), "Bypass passa identico, entrada com " + juce::String (channels) + " canal(is)");
+        set (p, ids::bypass, 0);
+        set (p, ids::mix, 0);
+        check (juce::exactlyEqual (difference (render (p, x, channels, 48000, 0), dry), 0.0f), "Mix 0% passa identico, entrada com " + juce::String (channels) + " canal(is)");
+        check (p.getLatencySamples() == 0, "latencia zero");
+    }
+    const auto x = noise (96000, 2, 7, 24000);
+    LusVerbProcessor p;
+    set (p, ids::motion, 70);
+    set (p, ids::deEss, 6);
+    set (p, ids::ducking, 40);
+    const auto a = render (p, x, 2, 48000, 512);
+    check (rmsDb (a, 24000, 4800) > -40, "tem reverb depois do som (" + juce::String (rmsDb (a, 24000, 4800), 1) + " dB)");
+    check (juce::exactlyEqual (difference (a, render (p, x, 2, 48000, 0)), 0.0f) && juce::exactlyEqual (difference (a, render (p, x, 2, 48000, 64)), 0.0f),
+           "o resultado nao muda com o buffer, com Motion ligado");
+
+    LusVerbProcessor q;
+    set (q, ids::decay, 1.0f);
+    const auto y = render (q, x, 2, 48000, 256);
+    const float fall = rmsDb (y, 26400, 4800) - rmsDb (y, 50400, 4800); // meio segundo
+    check (near (fall, 30, 3), "a cauda cai no tempo do Decay (" + juce::String (fall, 1) + " dB em meio segundo com Decay de 1 s)");
+    check (near ((float) q.getTailLengthSeconds(), 1.21f, 0.02f), "a DAW sabe quanto dura a cauda");
+    auto bad = x;
+    bad.setSample (0, 1000, std::numeric_limits<float>::quiet_NaN());
+    bad.setSample (1, 2000, std::numeric_limits<float>::infinity());
+    const auto z = render (q, bad, 2, 48000, 256);
+    bool finite = true;
+    for (int c = 0; c < 2; ++c) for (int i = 0; i < z.getNumSamples(); ++i) finite = finite && std::isfinite (z.getSample (c, i));
+    check (finite, "entrada invalida nao estraga a saida");
+    check (rmsDb (render (q, noise (48000, 2, 7, 0), 2, 48000, 256), 0, 48000) < -299, "silencio na entrada, silencio na saida");
+}
+
+// Um transporte que para e volta a tocar: o segundo render tem de sair igual ao primeiro.
+static void transport()
+{
+    struct Head : juce::AudioPlayHead
+    {
+        bool playing = false;
+        juce::Optional<PositionInfo> getPosition() const override { PositionInfo i; i.setIsPlaying (playing); i.setBpm (90.0); return i; }
+    } head;
+    LusVerbProcessor p;
+    p.setPlayHead (&head);
+    p.setNonRealtime (true);
+    set (p, ids::motion, 80);
+    p.setPlayConfigDetails (2, 2, 48000, 512);
+    p.prepareToPlay (48000, 512);
+    juce::MidiBuffer midi;
+    auto pass = [&] {
+        auto x = noise (512 * 60, 2);
+        for (int i = 0; i < 60; ++i)
         {
-            LusVerbProcessor p;
-            p.setPlayConfigDetails (channels, 2, fs, 1024);
-            p.prepareToPlay (fs, 1024);
-            bool same = true;
-            for (int k = 0; k < 400; ++k)
-            {
-                if (k % 10 == 0)
-                    for (auto* prm : p.getParameters()) prm->setValueNotifyingHost (rnd.nextFloat());
-                const int n = 1 + rnd.nextInt (1024);
-                juce::AudioBuffer<float> buf (2, n);
-                for (int c = 0; c < 2; ++c)
-                    for (int i = 0; i < n; ++i) buf.setSample (c, i, c < channels ? rnd.nextFloat() * 4.0f - 2.0f : 0.0f);
-                const juce::AudioBuffer<float> in (buf);
-                p.processBlock (buf, midi);
-                for (int c = 0; c < 2; ++c)
-                    for (int i = 0; i < n; ++i)
-                        same = same && juce::exactlyEqual (buf.getSample (c, i), in.getSample (channels == 1 ? 0 : c, i));
-            }
-            check (same, "som passa identico, entrada com " + juce::String (channels) + " canal(is), " + juce::String (fs) + " Hz, parametros mudando");
-            check (p.getLatencySamples() == 0, "latencia zero");
+            float* ch[2] { x.getWritePointer (0, i * 512), x.getWritePointer (1, i * 512) };
+            juce::AudioBuffer<float> part (ch, 2, 512);
+            p.processBlock (part, midi);
         }
+        return x;
+    };
+    head.playing = true;
+    const auto a = pass();
+    head.playing = false;
+    pass();
+    head.playing = true;
+    check (juce::exactlyEqual (difference (a, pass()), 0.0f), "dois renders seguidos saem iguais, com Motion ligado");
+    set (p, ids::preSync, 1);
+    check (near (p.readSettings().preMs, 166.67f, 0.1f), "o Sync segue o andamento da DAW (1/16 a 90 bpm = " + juce::String (p.readSettings().preMs, 1) + " ms)");
 }
 
 // ---------------------------------------------------------------- parâmetros
@@ -289,55 +373,42 @@ static void interfaceTests()
     check (ed2->getWidth() == 1400, "a janela reabre no tamanho salvo");
 }
 
-// ---------------------------------------------------------------- modelo provisório
-static void model()
+// ---------------------------------------------------------------- o que a área visual recebe
+static void display()
 {
     lus::Settings s;
-    s.preMs = 50;
     s.decay = 1.0f;
     const auto r = lus::describe (s);
-    check (near (r.levelAt (1.0f, lus::mid), r.tailDb - 60), "a cauda cai 60 dB no Decay");
-
-    { // De-ess e Ducking só aparecem quando têm o que fazer
-        auto feed = [] (bool ess, lus::Settings c) {
-            lus::VerbEngine e;
-            e.prepare (48000);
-            e.setSettings (c);
-            juce::Random rnd (5);
-            std::vector<float> x (24000);
-            for (size_t i = 0; i < x.size(); ++i) x[i] = ess ? 0.3f * (rnd.nextFloat() * 2 - 1) : 0.4f * std::sin (0.0288f * (float) i);
-            e.analyse (x.data(), nullptr, (int) x.size());
-            return std::pair { e.live.deEssDb.load(), e.live.duckDb.load() };
-        };
-        lus::Settings c;
-        c.deEssDb = 6;
-        c.ducking = 50;
-        check (feed (true, c).first < -4.5f && near (feed (false, c).first, 0), "De-ess age no \"s\" e nao na nota");
-        check (near (feed (false, c).second, -7, 0.5f) && near (feed (false, {}).second, 0), "Ducking de 50% abaixa " + juce::String (feed (false, c).second, 1) + " dB");
-    }
-
-    auto run = [&] (int bs) { // nível da cauda meio Decay depois de um trecho de voz
+    check (near (r.levelAt (1.0f, lus::mid), r.tailDb - 60), "o desenho cai 60 dB no Decay");
+    auto run = [] (lus::Settings c, bool ess, double seconds) {
         lus::VerbEngine e;
+        e.set (c);
         e.prepare (48000);
-        e.setSettings (s);
-        std::vector<float> x (48000 * 2);
-        for (size_t i = 0; i < 48000; ++i) x[i] = 0.5f * std::sin (0.0288f * (float) i);
-        for (size_t i = 0; i < x.size(); i += (size_t) bs) e.analyse (x.data() + i, nullptr, (int) std::min ((size_t) bs, x.size() - i));
-        return e.live.tail.load();
+        juce::Random rnd (5);
+        std::vector<float> l (96000), q (96000);
+        for (size_t i = 0; i < 48000; ++i)
+            l[i] = q[i] = ess ? 0.3f * (rnd.nextFloat() * 2 - 1) : 0.15f * (std::sin (0.0288f * (float) i) + std::sin (0.0431f * (float) i) + std::sin (0.0773f * (float) i));
+        e.process (l.data(), q.data(), l.data(), q.data(), (int) (seconds * 48000));
+        return std::array<float, 3> { e.live.tail.load(), e.live.deEssDb.load(), e.live.duckDb.load() };
     };
-    const float a = run (64), b = run (64 * 7 + 1);
-    check (near (a, b, 0.001f), "area visual igual com qualquer buffer");
-    check (near (a, -57.0f, 1.5f), "medidor da cauda: " + juce::String (a, 1) + " dB, 0,95 s depois da voz com Decay de 1 s");
+    const float sung = run (s, false, 0.99)[0], later = run (s, false, 1.51)[0];
+    check (sung > -30 && sung < 0, "medidor da cauda com voz: " + juce::String (sung, 1) + " dB (desenho: " + juce::String (r.tailDb, 1) + " dB)");
+    check (near (sung - later, 30, 5), "medidor da cauda cai " + juce::String (sung - later, 1) + " dB em meio Decay");
+    s.deEssDb = 6;
+    s.ducking = 50;
+    check (run (s, true, 0.9)[1] < -4.5f && near (run (s, false, 0.9)[1], 0), "De-ess age no \"s\" e nao na nota");
+    check (run (s, false, 0.9)[2] < -4, "Ducking de 50% abaixa " + juce::String (run (s, false, 0.9)[2], 1) + " dB");
 }
 
 int main()
 {
     juce::ScopedJuceInitialiser_GUI gui;
-    passThrough();
+    sound();
+    transport();
     parameters();
     session();
     presets();
-    model();
+    display();
     interfaceTests();
     std::cout << (failures == 0 ? "ALL PASSED" : juce::String (failures) + " FALHA(S)") << "\n";
     return failures == 0 ? 0 : 1;

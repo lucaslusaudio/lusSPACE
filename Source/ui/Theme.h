@@ -19,35 +19,30 @@ inline const juce::Colour
     onFill { 0xff3a2e17 }, powerFill { 0xff2a2214 };   // fundos acesos: botões e bypass
 }
 
-// Granulado leve, igual em toda abertura (gerado uma vez, sem aleatoriedade de verdade).
-inline const juce::Image& grain()
+// NUNCA guardar imagem, fonte ou outro recurso gráfico em variável static: ele só seria solto quando a DAW
+// descarrega o plugin, e aí o driver de vídeo trava o processo ("Reaper fechado, mas rodando").
+// Conferir com tools/unload_test.cpp.
+
+// Granulado leve, igual em toda abertura (sem aleatoriedade de verdade). Uma imagem nova a cada chamada.
+inline juce::Image grain()
 {
-    static juce::Image img = [] {
-        juce::Image im (juce::Image::ARGB, 192, 192, true);
-        uint32_t s = 0x2545F491u;
-        for (int y = 0; y < im.getHeight(); ++y)
-            for (int x = 0; x < im.getWidth(); ++x)
-            {
-                s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-                const auto v = (juce::uint8) (s >> 24);
-                im.setPixelAt (x, y, juce::Colour (255, 255, 255).withAlpha (0.009f + (float) v / 255.0f * 0.032f));
-            }
-        return im;
-    }();
-    return img;
+    juce::Image im (juce::Image::ARGB, 192, 192, true, juce::SoftwareImageType());
+    uint32_t s = 0x2545F491u;
+    for (int y = 0; y < im.getHeight(); ++y)
+        for (int x = 0; x < im.getWidth(); ++x)
+        {
+            s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+            const auto v = (juce::uint8) (s >> 24);
+            im.setPixelAt (x, y, juce::Colour (255, 255, 255).withAlpha (0.009f + (float) v / 255.0f * 0.032f));
+        }
+    return im;
 }
 
+// As fontes vivem enquanto houver uma janela aberta (a janela segura um SharedResourcePointer<Fonts>).
 struct Fonts
 {
     juce::Typeface::Ptr light, regular, medium, bold;
 
-    static const Fonts& get()
-    {
-        static Fonts f;
-        return f;
-    }
-
-private:
     Fonts()
     {
         light = juce::Typeface::createSystemTypefaceFor (BinaryData::SatoshiLight_otf, BinaryData::SatoshiLight_otfSize);
@@ -63,7 +58,8 @@ enum class W { light, regular, medium, bold };
 // folgas de cima e de baixo, então os números não são os mesmos).
 inline juce::Font font (W w, float px, float spacing = 0.0f)
 {
-    const auto& f = Fonts::get();
+    const juce::SharedResourcePointer<Fonts> shared;
+    const auto& f = shared.get();
     auto tf = w == W::light ? f.light : w == W::medium ? f.medium : w == W::bold ? f.bold : f.regular;
     const juce::Font base (juce::FontOptions (tf).withPointHeight (px));
     return base.withExtraKerningFactor (spacing * px / base.getHeight());

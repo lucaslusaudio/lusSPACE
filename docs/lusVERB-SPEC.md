@@ -1,4 +1,4 @@
-# lusVERB: especificação (rascunho 0.4, 12/12/2026)
+# lusVERB: especificação (rascunho 0.5, 12/12/2026)
 
 Reverb algorítmico da série lusSPACE. Este rascunho cobre o **primeiro tipo, o Chamber**; os outros
 tipos só começam quando ele estiver perfeito.
@@ -45,8 +45,10 @@ Faixas dos 9 presets Chamber (6 Capitol, 2 VintageVerb, 1 MannyM). O alvo é o p
 | variação com Motion 0 | −97 dB (Capitol) | – | −90 dB ou menos |
 | distorção (`n-lin`) | −107 dB ou menos (Capitol) | – | −90 dB ou menos |
 
-\* Nos seis Capitol, o pico em 205 a 252 Hz cai na borda da faixa analisada (200 Hz) e o grave desses
-presets é cortado: o número pode estar inflado. Conferir no kit antes de usar como alvo.
+\* Conferido em 12/12: está inflado. Ruído puro com a cor e a queda dos Capitol, sem ressonância nenhuma,
+já marca 1,1 a 2,4 dB a partir de 200 Hz. Acima de 400 Hz os Capitol ficam entre −0,3 e +2,1 dB: o alvo de
+2 dB vale. Sobre o `n-lin`: com a cor do lusVERB o medidor para em torno de −90 dB mesmo numa convolução
+perfeita; a distorção real foi medida contra a resposta ao impulso do próprio motor.
 
 ## 3b. Ambiente curto (tipo Room): alvos [proposta]
 
@@ -121,6 +123,77 @@ Nível: trocar Decay, Distance, Tone ou Type não muda o volume percebido em mai
 Regras: latência zero, sem estalos ao mexer ou trocar de tipo, render idêntico com qualquer buffer,
 44,1 a 192 kHz soando igual. Meta de CPU: definir depois de medir o protótipo.
 
+### Protótipo 1 (12/12): `Source/dsp/ReverbEngine.h`, render em `tools/render.cpp`
+
+Mudanças em relação à proposta: **32 linhas** em vez de 16 (37 a 113 ms, cauda mais lisa; o motor todo gasta
+0,8% de um núcleo, 2% com Motion); os tempos encolhem com o Decay; mudança de tempo é sempre troca com
+fade, nunca deslize. O alcance da Distance está na tabela `Tuning`.
+**[decidido em 12/12] O Lucas ouviu e aprovou o alcance da Distance** (voz e caixa do kit, 0/35/70/100).
+
+| Medida (Distance 35, Decay 1,5 s) | Alvo | Protótipo 1 |
+|---|---|---|
+| RT60 no médio (500 Hz e 1 kHz) | 1,5 s ±5% | 1,48 s |
+| grave× / agudo× | 0,9 a 1,1 / 0,75 a 0,9 | 1,00 / 0,85 |
+| do primeiro som ao pico | 8 a 15 ms | 12 ms |
+| C80 | +1 a +4 dB | +3,0 dB |
+| vira cauda contínua / densidade | até 40 ms / 0,97 ou mais | 15 ms / 1,00 |
+| cor 4 kHz / 8 kHz | −4 / −9 dB (±1,5) | −2,9 / −9,1 dB |
+| cor 8 kHz só na cauda | uns 3 dB abaixo do total | 3,3 dB abaixo |
+| correlação da cauda | ±0,1 | −0,02 |
+| ressonância acima de 400 Hz | até 2 dB | 0,4 dB |
+| variação com Motion 0 | −90 dB ou menos | nenhuma |
+| distorção real | −90 dB ou menos | −136 dB |
+
+Em Far o C80 chega a −3,8 dB (a proposta era −6): aprovado assim.
+
+### Teste às cegas 1 (12/12) e protótipo 2
+
+| Teste | Preferido do Lucas | lusVERB (protótipo 1) |
+|---|---|---|
+| 1. voz com a seca | Capitol, com o VintageVerb perto | 3º |
+| 2. caixa com a seca | **lusVERB** | 1º |
+| 3. voz só reverb | lusVERB e VintageVerb próximos, mas o ataque do lusVERB soou estranho: "soquinhos duplicados" | empate, com defeito |
+| 4. caixa só reverb | **lusVERB** | 1º |
+| 5. voz, preset de voz (contra o Capitol) | **lusVERB** | 1º |
+| 6. caixa, preset de bateria (contra o Capitol) | **lusVERB** | 1º |
+
+O defeito foi achado na medição: 47% da energia chegava em 20 ms e quase nada entre 20 e 50 ms; o nível caía e
+voltava 8,3 dB aos 38 ms (nos seis Capitol, 0,8 a 2,9 dB). **Protótipo 2:** a cauda passou a ser ouvida em pontos
+espalhados das 32 linhas, e não só no fim delas; a queda e volta ficou em 0,9 dB no padrão e no máximo 1,8 dB
+em toda a Distance. **Alvo novo, para todos os tipos: até 3 dB de queda e volta nos primeiros 200 ms**
+(janela de 20 ms, 200 Hz a 4 kHz).
+
+### Teste às cegas 2 (12/12) e protótipo 3
+
+Voz, só reverb e com a seca: **lusVERB (protótipo 2) em 1º nos dois**, contra Capitol e VintageVerb. Caixa:
+o Lucas preferiu o protótipo 1 ao 2 nas duas vezes. Motivo medido: com o mesmo volume, o pico do reverb na
+caixa caiu de −10,1 para −13,3 dB.
+
+### Teste às cegas 3 (12/12) e decisão
+
+O protótipo 3 tentava juntar os dois (começo mais pesado, sem buraco) e **perdeu nos quatro**: na voz para o 2
+("algo estranho no ataque da última vogal") e na caixa para o 1. Descartado.
+
+O que separa os motores é a velocidade com que uma nota enche o reverb (média de 60 alturas, Distance 35):
+
+| | Capitol | VintageVerb Chamber | 1 | 2 | 3 |
+|---|---|---|---|---|---|
+| tempo para a nota encher | 54 a 88 ms | 129 ms | 20 ms | 51 ms | 33 ms |
+
+Voz pede entrada lenta, caixa pede entrada rápida: é a própria Distance. Com Distance entre 15 e 20 o motor 2
+chega ao pico do motor 1 na caixa (−9,5 dB em 20, contra −10,1), sem o buraco.
+
+**[decidido pelas escutas] O motor do Chamber é o protótipo 2.** Na caixa, Distance perto de 15 a 20; isso ainda é
+medida, não escuta: falta o Lucas confirmar no Reaper, com material dele.
+
+Protótipo 2 no padrão: RT60 1,55 / 1,49 s em 500 Hz / 1 kHz; grave× 1,01, agudo× 0,82; pico em 13,6 ms;
+C80 +2,1 dB; contínua em 37 ms; cor −3,1 / −9,6 dB; ressonância 0,3 dB; distorção −136 dB.
+C80 da Distance: +8,1 (0), +2,1 (35), −0,2 (70), −4,0 (100). Queda e volta: até 1,8 dB. Medições em
+`refs/results/lusverb/`.
+
+No plugin (0.2.0): som idêntico ao do motor medido; CPU em 48 kHz de 0,9% de um núcleo (2,0% com Motion), em
+96 kHz 1,6% (3,9%). Quando o transporte começa num render, o reverb recomeça do zero: renders sempre iguais.
+
 ## 6. Teste de aceitação do Chamber
 
 1. `refkit`: todos os alvos da seção 3, com os mesmos sinais das referências.
@@ -139,21 +212,17 @@ Regras: latência zero, sem estalos ao mexer ou trocar de tipo, render idêntico
 
 ## 8. Ainda em aberto
 
-1. O nome da macro (Distance) e o alcance dela: fechar ouvindo o protótipo.
-2. Faixas e padrões marcados como [proposta].
+**Chamber aprovado pelo Lucas no Reaper em 15/12 (0.2.0).**
+
+1. Faixas e padrões marcados como [proposta].
 
 ## 9. Como o motor entra no plugin
 
-A interface já existe (`docs/ui/lusVERB/SPEC_UI.md`) e o plugin 0.1.1 está pronto com um motor provisório.
-O motor do Chamber substitui `Source/dsp/VerbEngine.h`:
+Feito na 0.2.0. `Source/dsp/ReverbEngine.h` é o som; `Source/dsp/VerbEngine.h` liga o som ao plugin e à área
+visual. Como foi combinado:
 
-- **Sem JUCE**, só C++20: o mesmo arquivo compila no Linux para o protótipo e entra no plugin sem ser
-  reescrito.
-- `lus::Settings` já traz todos os controles; o pre-delay chega resolvido em ms (Sync incluído). Faltam
-  nele só o Mix e o Out (hoje os parâmetros existem, mas não agem).
-- `describe (Settings)` devolve o que a área visual desenha: tempo, nível e posição de cada reflexão, RT60 do
-  grave, médio e agudo, nível de início da cauda. Com o motor, passa a dizer os valores reais dele.
-- `Live` leva os valores ao vivo: voz, cauda, Ducking e De-ess.
-- O motor passa a processar o áudio em estéreo (hoje `analyse` só lê a entrada).
-- Depois de trocar: informar à DAW a duração da cauda (`getTailLengthSeconds`) e refazer o teste de som
-  limpo de `tests/plugin_test.cpp` com Mix em 0% e com Bypass.
+- **Sem JUCE**, só C++20: o motor roda sozinho em `tools/render.cpp` (render e medição sem DAW).
+- `lus::Settings` traz todos os controles; o pre-delay chega resolvido em ms (Sync incluído).
+- `describe (Settings)` calcula o desenho com os mesmos números do áudio: reflexões, tempos de queda e nível da
+  cauda. `Live` leva os valores ao vivo: voz, cauda, Ducking e De-ess.
+- Os tipos sem motor soam como o Chamber (só chegam por automação; na interface estão apagados).

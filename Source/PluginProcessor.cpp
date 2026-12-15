@@ -26,6 +26,8 @@ lus::Settings LusVerbProcessor::readSettings() const
     s.lpHz = get (ids::lpf);
     s.motion = get (ids::motion);
     s.width = get (ids::width);
+    s.mix = get (ids::mix);
+    s.outDb = get (ids::output);
     s.lowMono = get (ids::lowMono) > 0.5f;
     s.monoCheck = get (ids::monoCheck) > 0.5f;
     s.bypass = get (ids::bypass) > 0.5f;
@@ -34,8 +36,9 @@ lus::Settings LusVerbProcessor::readSettings() const
 
 void LusVerbProcessor::prepareToPlay (double sampleRate, int)
 {
-    engine.setSettings (readSettings());
+    engine.set (readSettings());
     engine.prepare (sampleRate);
+    wasPlaying = false;
 }
 
 bool LusVerbProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
@@ -53,15 +56,24 @@ void LusVerbProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mid
     const int n = buffer.getNumSamples();
     if (buffer.getNumChannels() < 2 || numIn < 1) { buffer.clear(); return; }
 
+    bool playing = false;
     if (auto* ph = getPlayHead())
         if (auto pos = ph->getPosition())
+        {
+            playing = pos->getIsPlaying();
             if (auto t = pos->getBpm())
                 if (*t > 1.0) bpm.store ((float) *t, std::memory_order_relaxed);
+        }
+    engine.set (readSettings());
 
-    // Motor provisório: o som passa intacto; a entrada só alimenta a área visual.
-    engine.setSettings (readSettings());
-    engine.analyse (buffer.getReadPointer (0), numIn > 1 ? buffer.getReadPointer (1) : nullptr, n);
-    if (numIn == 1) buffer.copyFrom (1, 0, buffer, 0, 0, n);
+    // Renders sempre iguais, também com Motion: quando o transporte começa, o reverb recomeça do zero.
+    // Tocando ao vivo, só se a cauda já tiver acabado, para não cortá-la.
+    const bool started = playing && ! wasPlaying;
+    wasPlaying = playing;
+    if (resetNow.exchange (false) || (started && (isNonRealtime() || engine.silent()))) engine.reset();
+
+    const float* l = buffer.getReadPointer (0);
+    engine.process (l, numIn > 1 ? buffer.getReadPointer (1) : l, buffer.getWritePointer (0), buffer.getWritePointer (1), n);
 }
 
 juce::AudioProcessorEditor* LusVerbProcessor::createEditor()
